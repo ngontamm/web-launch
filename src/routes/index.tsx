@@ -1,14 +1,17 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 
+import shareImage from "../assets/share-preview.jpg.asset.json";
 import markup from "../invitation/markup.html?raw";
+import { getRequestOrigin } from "../lib/origin.functions";
 
 const TITLE = "Thiệp Mời Tốt Nghiệp • Đặng Tâm Nhã";
 const DESCRIPTION =
   "Thiệp mời dự lễ tốt nghiệp Đặng Tâm Nhã ngày Chủ Nhật 27/12/2026 tại 227 Nguyễn Văn Cừ, Q.5, TP.HCM. Nhập mã mời để xem giờ hẹn riêng và sơ đồ trường.";
 
 export const Route = createFileRoute("/")({
-  head: () => ({
+  loader: async () => ({ origin: await getRequestOrigin() }),
+  head: ({ loaderData }) => ({
     meta: [
       { title: TITLE },
       { name: "description", content: DESCRIPTION },
@@ -22,6 +25,14 @@ export const Route = createFileRoute("/")({
           "Nhập mã mời để mở tấm thiệp, xem giờ hẹn riêng, lời nhắn và sơ đồ trường 227 Nguyễn Văn Cừ.",
       },
       { name: "twitter:card", content: "summary_large_image" },
+      ...(loaderData
+        ? [
+            { property: "og:image", content: `${loaderData.origin}${shareImage.url}` },
+            { property: "og:image:width", content: "1200" },
+            { property: "og:image:height", content: "630" },
+            { name: "twitter:image", content: `${loaderData.origin}${shareImage.url}` },
+          ]
+        : []),
     ],
   }),
   component: Index,

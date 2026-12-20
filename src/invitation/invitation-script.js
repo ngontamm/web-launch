@@ -453,7 +453,9 @@ export function initInvitation() {
         (g.time || '').toLowerCase().includes(query));
 
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" class="px-4 py-6 text-center text-muted text-xs sm:text-sm">Không có khách mời nào phù hợp.</td></tr>';
+        tbody.innerHTML = guests.length === 0
+          ? `<tr><td colspan="5" class="px-4 py-6 text-center text-muted text-xs sm:text-sm leading-relaxed">Chưa có danh sách khách trên web.<br>${ENC_GUESTS.rec.length} khách có sẵn trong thiệp gốc vẫn mở thiệp được bằng mã của họ, nhưng thông tin của từng người bị khóa bằng chính mã mời nên không hiện ở đây.<br>Để xem và sửa, bạn tải file Google Sheet lên ở thẻ <strong>Nhập / Xuất file</strong>.</td></tr>`
+          : '<tr><td colspan="5" class="px-4 py-6 text-center text-muted text-xs sm:text-sm">Không có khách mời nào phù hợp.</td></tr>';
         return;
       }
 

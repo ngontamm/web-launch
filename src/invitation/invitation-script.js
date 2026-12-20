@@ -2,7 +2,7 @@
 // Runs in the browser only; loaded with a dynamic import from the route.
 import confetti from 'canvas-confetti';
 import { createIcons, ArrowLeft, CalendarHeart, CalendarPlus, Check, ClockAlert, Code2, Copy, Download, Eye, FileDown, FileSpreadsheet, Heart, MailOpen, MapPin, Pencil, Phone, PhoneCall, Printer, RotateCcw, Save, Search, Settings2, Trash2, Upload, UserPlus, Users, X } from 'lucide';
-import { saveRsvp, listRsvps } from '../lib/rsvp.functions';
+import { saveRsvp, listRsvps, changeAdminPassword } from '../lib/rsvp.functions';
 import envelopeAsset from '../assets/envelope.jpg.asset.json';
 import bouquetAsset from '../assets/bouquet.jpg.asset.json';
 
@@ -164,6 +164,16 @@ export function initInvitation() {
 
       let found = guests.find(g => normalizeCode(g.code) === code);
       if (!found) found = await decryptGuest(code);
+      // Chủ lễ nhập mật khẩu quản trị vào ô mã mời để vào thẳng phần quản trị
+      if (!found) {
+        const rawKey = String(rawCode || '').trim();
+        if (rawKey && await tryUnlock(rawKey, true)) {
+          errorEl.classList.add('hidden');
+          document.getElementById('codeInput').value = '';
+          openAdminModal();
+          return;
+        }
+      }
       if (!found) {
         errorEl.textContent = `Không tìm thấy mã "${code}". Bạn kiểm tra lại giúp Nhã nhé!`;
         errorEl.classList.remove('hidden');
@@ -721,6 +731,23 @@ export function initInvitation() {
       });
       document.getElementById('adminKeyBtn').addEventListener('click', () => tryUnlock(document.getElementById('adminKeyInput').value.trim(), false));
       document.getElementById('adminKeyInput').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); tryUnlock(e.target.value.trim(), false); } });
+      document.getElementById('changePwForm').addEventListener('submit', async e => {
+        e.preventDefault();
+        const errEl = document.getElementById('changePwErr');
+        const fail = t => { errEl.textContent = t; errEl.classList.remove('hidden'); };
+        const next = document.getElementById('newPwInput').value.trim();
+        if (next.length < 8) return fail('Mật khẩu mới cần ít nhất 8 ký tự.');
+        if (next !== document.getElementById('newPwConfirm').value.trim()) return fail('Hai lần nhập mật khẩu mới chưa giống nhau.');
+        errEl.classList.add('hidden');
+        const btn = document.getElementById('changePwBtn'); btn.disabled = true;
+        let res = null;
+        try { res = await changeAdminPassword({ data: { key: adminKey, newKey: next } }); } catch (err) {}
+        btn.disabled = false;
+        if (!(res && res.ok)) return fail('Chưa đổi được mật khẩu, bạn thử lại nhé.');
+        adminKey = next; try { sessionStorage.setItem('tamnha_admin_key', next); } catch (err) {}
+        e.target.reset();
+        showToast('Đã đổi mật khẩu quản trị!');
+      });
       document.getElementById('adminKeyCancel').addEventListener('click', () => document.getElementById('adminKeyModal').classList.add('hidden'));
       document.getElementById('addCalendarBtn').addEventListener('click', () => { if (currentGuest) downloadICS(currentGuest); });
       document.getElementById('printCardBtn').addEventListener('click', () => window.print());

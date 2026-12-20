@@ -14,6 +14,28 @@ export type Database = {
   }
   public: {
     Tables: {
+      admin_settings: {
+        Row: {
+          id: boolean
+          password_hash: string
+          password_salt: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: boolean
+          password_hash: string
+          password_salt: string
+          updated_at?: string
+        }
+        Update: {
+          id?: boolean
+          password_hash?: string
+          password_salt?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       rsvp_responses: {
         Row: {
           code: string

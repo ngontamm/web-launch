@@ -13,10 +13,23 @@ export const rsvpInputSchema = z.object({
 
 export const adminKeySchema = z.object({ key: z.string().min(1).max(200) });
 
+export const changePasswordSchema = z.object({
+  key: z.string().min(1).max(200),
+  newKey: z.string().trim().min(8).max(64),
+});
+
+/** The management password ignores case and surrounding spaces (it can be typed in the invite-code box). */
+export function normalizeAdminKey(key: string): string {
+  return key.trim().toLowerCase();
+}
+
 /** True only when a management key is configured and the given key equals it. */
 export function adminKeyMatches(given: string, expected: string | undefined): boolean {
-  if (!expected || given.length !== expected.length) return false;
+  if (!expected) return false;
+  const a = normalizeAdminKey(given);
+  const b = normalizeAdminKey(expected);
+  if (!b || a.length !== b.length) return false;
   let diff = 0;
-  for (let i = 0; i < expected.length; i++) diff |= given.charCodeAt(i) ^ expected.charCodeAt(i);
+  for (let i = 0; i < b.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return diff === 0;
 }

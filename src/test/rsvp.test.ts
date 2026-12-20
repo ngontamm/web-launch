@@ -1,12 +1,19 @@
 import { describe, expect, it } from "vitest";
 
-import { adminKeyMatches, rsvpInputSchema } from "@/lib/rsvp.shared";
+import { adminKeyMatches, changePasswordSchema, rsvpInputSchema } from "@/lib/rsvp.shared";
 
 describe("management key", () => {
   it("opens the response list only for the exact key", () => {
     expect(adminKeyMatches("bi-mat-123", "bi-mat-123")).toBe(true);
     expect(adminKeyMatches("bi-mat-124", "bi-mat-123")).toBe(false);
     expect(adminKeyMatches("bi-mat", "bi-mat-123")).toBe(false);
+  });
+  it("ignores letter case, so it can be typed in the invite-code box", () => {
+    expect(adminKeyMatches("BI-MAT-123", "bi-mat-123")).toBe(true);
+  });
+  it("needs at least 8 characters for a new password", () => {
+    expect(changePasswordSchema.safeParse({ key: "cu", newKey: "1234567" }).success).toBe(false);
+    expect(changePasswordSchema.safeParse({ key: "cu", newKey: "12345678" }).success).toBe(true);
   });
   it("stays closed while no key is configured", () => {
     expect(adminKeyMatches("", undefined)).toBe(false);

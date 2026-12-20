@@ -90,7 +90,7 @@
                   autocomplete="off"
                   autocapitalize="characters"
                   spellcheck="false"
-                  maxlength="20"
+                  maxlength="64"
                   placeholder="Nhập mã của bạn"
                   class="code-input w-full min-h-[48px] px-4 py-3 rounded-xl text-center text-base sm:text-xl font-bold text-ink uppercase placeholder:text-sagedeep/55 placeholder:font-normal"
                 />
@@ -714,6 +714,23 @@
             <span id="rsvpBackendNote" class="text-[11px] text-muted"></span>
           </div>
           <div class="rounded-xl border border-sage/30 bg-white overflow-hidden"><div id="rsvpList" class="divide-y divide-sage/20 max-h-[45vh] overflow-y-auto"></div></div>
+
+          <form id="changePwForm" class="rounded-xl bg-[#FFFEFA] border border-sage/35 shadow-xs p-4 space-y-2.5">
+            <h4 class="font-bold text-sm text-ink">Đổi mật khẩu quản trị</h4>
+            <p class="text-xs text-muted">Mật khẩu mới cần ít nhất 8 ký tự, không phân biệt chữ hoa và chữ thường.</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <div>
+                <label for="newPwInput" class="block text-[11px] font-semibold text-muted mb-1">Mật khẩu mới</label>
+                <input id="newPwInput" type="password" autocomplete="new-password" minlength="8" maxlength="64" required class="w-full px-3 py-2 rounded-lg border border-sage/35 bg-white text-base sm:text-sm focus:outline-hidden focus:border-olive" />
+              </div>
+              <div>
+                <label for="newPwConfirm" class="block text-[11px] font-semibold text-muted mb-1">Nhập lại mật khẩu mới</label>
+                <input id="newPwConfirm" type="password" autocomplete="new-password" minlength="8" maxlength="64" required class="w-full px-3 py-2 rounded-lg border border-sage/35 bg-white text-base sm:text-sm focus:outline-hidden focus:border-olive" />
+              </div>
+            </div>
+            <p id="changePwErr" class="hidden text-xs text-rose-600"></p>
+            <button id="changePwBtn" type="submit" class="btn-olive px-4 py-2 rounded-lg text-xs font-semibold cursor-pointer">Lưu mật khẩu mới</button>
+          </form>
         </div>
 
         <div id="tab-event" class="hidden space-y-4">

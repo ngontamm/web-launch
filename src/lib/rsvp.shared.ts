@@ -19,8 +19,17 @@ export const changePasswordSchema = z.object({
 });
 
 /** The management password ignores case and surrounding spaces (it can be typed in the invite-code box). */
+/**
+ * The password is typed into the invite-code box, where phone keyboards capitalise,
+ * add spaces or add Vietnamese accents: none of those count as a different password.
+ */
 export function normalizeAdminKey(key: string): string {
-  return key.trim().toLowerCase();
+  return key
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[đĐ]/g, "d")
+    .replace(/\s+/g, "")
+    .toLowerCase();
 }
 
 /** True only when a management key is configured and the given key equals it. */

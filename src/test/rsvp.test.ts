@@ -10,6 +10,10 @@ describe("management key", () => {
   });
   it("ignores letter case, so it can be typed in the invite-code box", () => {
     expect(adminKeyMatches("BI-MAT-123", "bi-mat-123")).toBe(true);
+    // bàn phím điện thoại tự thêm dấu cách, viết hoa hoặc dấu tiếng Việt
+    expect(adminKeyMatches(" Dang Tam Nha ", "dangtamnha")).toBe(true);
+    expect(adminKeyMatches("Đặng Tâm Nhã", "dangtamnha")).toBe(true);
+    expect(adminKeyMatches("dangtamnhaa", "dangtamnha")).toBe(false);
   });
   it("needs at least 8 characters for a new password", () => {
     expect(changePasswordSchema.safeParse({ key: "cu", newKey: "1234567" }).success).toBe(false);

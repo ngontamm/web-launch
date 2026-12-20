@@ -1,0 +1,818 @@
+
+  <!-- Cream vertical desk strip -->
+  <div class="cream-strip flex flex-col justify-end p-4 overflow-hidden" aria-hidden="true">
+    <p class="hidden md:block text-[10px] tracking-[0.34em] uppercase text-olive/80 font-semibold -rotate-90 origin-bottom-left translate-x-5 -translate-y-4 whitespace-nowrap">
+      LỄ TỐT NGHIỆP • 27/12/2026
+    </p>
+  </div>
+
+  <!-- Clean Top Header -->
+  <header class="relative z-20 w-full max-w-5xl mx-auto px-4 pt-4 sm:pt-6 flex items-center justify-between gap-2 no-print">
+    <div class="inline-flex items-center gap-2 text-[10px] sm:text-xs uppercase tracking-[0.16em] sm:tracking-[0.22em] font-semibold text-olive bg-paper/95 border border-sage/35 px-3 sm:px-3.5 py-1.5 rounded-full shadow-md whitespace-nowrap">
+      <span class="w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-sage shrink-0"></span>
+      <span>Tốt nghiệp • 27/12/2026</span>
+    </div>
+
+    <button id="openAdminBtn" type="button" style="display:none"
+      class="inline-flex items-center gap-1.5 px-3 sm:px-3.5 py-1.5 rounded-full bg-paper/95 hover:bg-white border border-sage/40 text-[11px] sm:text-xs font-semibold text-olive shadow-md transition cursor-pointer whitespace-nowrap shrink-0">
+      <i data-lucide="settings-2" class="w-3.5 h-3.5 text-sagedeep"></i>
+      <span>Quản lý khách</span>
+    </button>
+  </header>
+
+  <!-- ================= MAIN CONTENT ================= -->
+  <main class="relative z-10 flex-1 w-full max-w-5xl mx-auto px-4 py-6 sm:py-10 flex items-center justify-center">
+
+    <!-- ========== VIEW 1: SCRAPBOOK ENVELOPE & CODE GATE ========== -->
+    <section id="gateView" class="w-full max-w-4xl animate-spread">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+
+        <!-- Left Editorial Typography (unified across mobile, tablet & desktop) -->
+        <div class="md:col-span-5 text-center md:text-left px-2">
+          <p class="text-[11px] sm:text-xs uppercase tracking-[0.26em] font-semibold text-limepastel mb-2.5">
+            Khép lại thanh xuân
+          </p>
+
+          <div class="select-none">
+            <h1 class="font-serif text-4xl sm:text-5xl font-semibold tracking-tight text-paper leading-[1.2] drop-shadow-xs">
+              Thiệp Mời
+            </h1>
+            <p class="font-script text-4xl sm:text-5xl text-butter leading-[1.22] mt-0.5 drop-shadow-[0_2px_10px_rgba(0,0,0,0.28)]">
+              Tốt Nghiệp
+            </p>
+            <p class="font-serif text-2xl sm:text-3xl font-medium text-creamivory mt-2.5">
+              Đặng Tâm Nhã
+            </p>
+          </div>
+
+          <p class="mt-3.5 text-sm text-creamivory/90 leading-relaxed max-w-xs mx-auto md:mx-0">
+            Một cột mốc nhỏ khép lại hành trình sinh viên. Nhã mong được gặp bạn để cùng lưu giữ những bức ảnh và kỷ niệm thật đẹp.
+          </p>
+
+          <div class="mt-5 inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-paper border border-sage/30 shadow-md -rotate-1">
+            <i data-lucide="calendar-heart" class="w-3.5 h-3.5 text-sagedeep"></i>
+            <span class="text-xs font-semibold tracking-wide text-olive">Chủ Nhật • 27 / 12 / 2026</span>
+          </div>
+        </div>
+
+        <!-- Right Tilted Lace Card with Photorealistic Wax-Sealed Envelope -->
+        <div class="md:col-span-7 relative">
+          <div id="gateCard" class="lace-card rounded-2xl p-5 sm:p-7 relative sm:rotate-[0.8deg] transition-transform duration-300 hover:rotate-0">
+
+            <div class="flex items-center justify-between mb-3 px-1">
+              <span class="text-[11px] uppercase tracking-[0.26em] font-semibold text-sagedeep">
+                Thiệp mời riêng
+              </span>
+              <span class="text-[11px] font-medium text-muted">
+                27 . 12 . 2026
+              </span>
+            </div>
+
+            <!-- Photorealistic Sage Wax-Sealed Envelope Image -->
+            <div class="rounded-xl overflow-hidden border border-sage/20 mb-5 shadow-xs bg-[#F2EFE4]">
+              <img
+                id="envelopePhotoImg"
+                src="/__l5e/assets-v1/f2e40a89-5c19-46a8-be76-c323a8f7da8c/envelope.jpg" fetchpriority="high" width="920" height="690"
+                alt="Phong bì giấy xanh rêu niêm sáp đặt trên ren trắng"
+                class="w-full aspect-[4/3] max-h-56 object-cover object-center"
+              />
+            </div>
+
+            <!-- Code Form -->
+            <form id="codeForm" class="space-y-3.5 px-1">
+              <div>
+                <label for="codeInput" class="block text-[11px] uppercase tracking-[0.2em] font-semibold text-muted mb-1.5 text-center">
+                  Nhập mã mời của bạn
+                </label>
+                <input
+                  id="codeInput"
+                  type="text"
+                  autocomplete="off"
+                  autocapitalize="characters"
+                  spellcheck="false"
+                  maxlength="20"
+                  placeholder="Nhập mã của bạn"
+                  class="code-input w-full min-h-[48px] px-4 py-3 rounded-xl text-center text-base sm:text-xl font-bold text-ink uppercase placeholder:text-sagedeep/55 placeholder:font-normal"
+                />
+              </div>
+
+              <p id="codeError" class="hidden text-xs text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2 text-center font-medium"></p>
+
+              <button type="submit"
+                class="btn-olive w-full py-3 px-6 rounded-xl font-semibold text-sm sm:text-base flex items-center justify-center gap-2 cursor-pointer">
+                <i data-lucide="mail-open" class="w-4 h-4"></i>
+                <span>Mở phong bì thiệp mời</span>
+              </button>
+            </form>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== VIEW 2: SCRAPBOOK & POSTCARD INVITATION SPREAD ========== -->
+    <section id="cardView" class="hidden w-full max-w-4xl space-y-8 animate-spread">
+
+      <div id="downloadableCardArea" class="space-y-8 rounded-2xl">
+      <!-- SPREAD 1: DARK POLAROID + SPIRAL-BOUND NOTEBOOK -->
+      <div class="relative rounded-2xl overflow-visible grid grid-cols-1 md:grid-cols-12 shadow-2xl">
+
+        <!-- Left Dark Olive Album Page with Polaroid Bouquet & Sticky Note -->
+        <div class="md:col-span-5 dark-album-page rounded-t-2xl md:rounded-l-2xl md:rounded-tr-none p-6 sm:p-7 flex flex-col items-center justify-between gap-5">
+          <div class="w-full flex items-center justify-between text-[10px] uppercase tracking-[0.24em] text-limepastel/85 font-semibold">
+            <span>Niên khóa 2026</span>
+            <span id="guestCodeBadge" class="px-2 py-0.5 rounded-sm bg-black/30 border border-butter/40 font-mono text-butter tracking-normal">
+              Mã: —
+            </span>
+          </div>
+
+          <!-- Chồng giấy + kẹp giấy (theo mẫu) -->
+          <div class="w-full flex flex-col items-center gap-3">
+            <div class="relative w-full max-w-[19.5rem]">
+            <div class="flex items-baseline justify-between gap-2 mb-3 text-[10px] sm:text-[11px] font-editorial text-creamivory/85">
+              <span class="uppercase tracking-wider shrink-0">Thiệp mời</span>
+              <span id="stackTopPlace" class="italic text-center truncate min-w-0"></span>
+              <span id="stackTopTime" class="shrink-0 font-medium"></span>
+            </div>
+            <span id="stackSideLeft" class="absolute left-0.5 top-[52%] -translate-y-1/2 [writing-mode:vertical-rl] rotate-180 text-[10px] italic font-editorial text-creamivory/70 max-h-[16rem] truncate"></span>
+            <span id="stackSideRight" class="absolute right-0.5 top-[52%] -translate-y-1/2 [writing-mode:vertical-rl] text-[10px] italic font-editorial text-creamivory/70 max-h-[16rem] truncate"></span>
+            <div class="paper-stack w-52 sm:w-56 mx-auto">
+              <div class="paper-layer pl-3" aria-hidden="true"></div>
+              <div class="paper-layer pl-2" aria-hidden="true"></div>
+              <div class="paper-layer pl-1" aria-hidden="true"></div>
+              <div class="polaroid paper-front -rotate-1">
+                <div class="aspect-[3/4] w-full overflow-hidden bg-creamivory">
+                  <img
+                id="graduatePhotoImg"
+                alt="Ảnh kỷ niệm tốt nghiệp Đặng Tâm Nhã"
+                class="w-full h-full object-cover"
+              />
+                </div>
+                <p id="graduateNamePolaroid" class="font-script text-xl text-ink text-center mt-2 leading-snug">
+                  Đặng Tâm Nhã
+                </p>
+                <p class="font-editorial italic text-[11px] text-muted text-center -mt-0.5">Ngày tốt nghiệp</p>
+              </div>
+              <svg class="paper-clip" viewBox="0 0 24 60" fill="none" aria-hidden="true">
+                <path d="M7 40V12a5 5 0 0 1 10 0v34a8 8 0 0 1-16 0V14" stroke="#B8923F" stroke-width="2.2" stroke-linecap="round" transform="translate(3 0)"/>
+              </svg>
+            </div>
+            </div>
+            <div class="w-52 sm:w-56 border-t border-creamivory/35 pt-1.5 flex items-center justify-between text-[10px] font-editorial text-creamivory/80">
+              <span>Lễ tốt nghiệp</span><span>27.12.2026</span>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Refined Metallic Spiral Rings (mobile horizontal seam) -->
+        <div class="flex md:hidden items-center justify-evenly bg-[#282D24] py-0.5 px-4 -my-2.5 relative z-30 pointer-events-none" aria-hidden="true">
+          <div class="spiral-ring-v"></div>
+          <div class="spiral-ring-v"></div>
+          <div class="spiral-ring-v"></div>
+          <div class="spiral-ring-v"></div>
+          <div class="spiral-ring-v"></div>
+          <div class="spiral-ring-v"></div>
+          <div class="spiral-ring-v"></div>
+        </div>
+
+        <!-- Refined Metallic Spiral Rings (desktop vertical spine) -->
+        <div class="hidden md:flex flex-col justify-evenly absolute inset-y-6 left-[41.666%] -translate-x-1/2 z-30 pointer-events-none" aria-hidden="true">
+          <div class="spiral-ring"></div>
+          <div class="spiral-ring"></div>
+          <div class="spiral-ring"></div>
+          <div class="spiral-ring"></div>
+          <div class="spiral-ring"></div>
+          <div class="spiral-ring"></div>
+          <div class="spiral-ring"></div>
+          <div class="spiral-ring"></div>
+          <div class="spiral-ring"></div>
+        </div>
+
+        <!-- Right Spiral-Bound Lined Notebook Page -->
+        <div class="md:col-span-7 notebook-page rounded-b-2xl md:rounded-r-2xl md:rounded-bl-none p-6 sm:p-8 md:pl-11 flex flex-col justify-between">
+          <div>
+            <p class="font-editorial italic text-lg sm:text-xl text-sagedeep leading-snug">
+              thông tin
+            </p>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-ink leading-tight mt-0.5">
+              buổi hẹn tốt nghiệp
+            </h2>
+
+            <div class="space-y-3 mt-5 text-sm sm:text-[15px] leading-[1.6]">
+              <p>
+                <span class="font-semibold text-muted">Thân mời:</span>
+                <span id="guestNameDisplay" class="font-serif text-lg sm:text-xl font-bold text-ink ml-1 marker-butter">—</span>
+              </p>
+              <p>
+                <span class="font-semibold text-muted">Ngày diễn ra:</span>
+                <span id="eventDateDisplay" class="text-ink ml-1 font-medium">Chủ Nhật, 27/12/2026</span>
+              </p>
+              <p class="flex flex-wrap items-baseline gap-1.5">
+                <span class="font-semibold text-muted">Giờ hẹn gặp riêng:</span>
+                <span id="guestTimeDisplay" class="font-bold text-ink text-base sm:text-lg marker-lime">—</span>
+              </p>
+              <p>
+                <span class="font-semibold text-muted">Địa điểm:</span>
+                <span id="eventLocationDisplay" class="text-ink ml-1 font-medium"></span>
+              </p>
+              <p id="eventAddressDisplay" class="text-xs sm:text-sm text-muted italic -mt-1.5"></p>
+            </div>
+          </div>
+
+          <!-- Notebook Footer: Countdown -->
+          <div class="mt-6 pt-4 border-t border-dashed border-sage/40">
+            <p class="text-[10px] uppercase tracking-[0.22em] text-muted font-semibold mb-2.5">
+              Đếm ngược tới giờ hẹn của bạn
+            </p>
+            <div id="countdownGrid" class="grid grid-cols-4 gap-2 max-w-xs">
+              <div class="bg-white/95 border border-sage/30 rounded-lg py-1.5 text-center shadow-xs">
+                <div id="cdDays" class="text-lg sm:text-xl font-bold text-olive tabular-nums leading-tight">00</div>
+                <div class="text-[9px] uppercase tracking-wider text-muted">Ngày</div>
+              </div>
+              <div class="bg-white/95 border border-sage/30 rounded-lg py-1.5 text-center shadow-xs">
+                <div id="cdHours" class="text-lg sm:text-xl font-bold text-olive tabular-nums leading-tight">00</div>
+                <div class="text-[9px] uppercase tracking-wider text-muted">Giờ</div>
+              </div>
+              <div class="bg-white/95 border border-sage/30 rounded-lg py-1.5 text-center shadow-xs">
+                <div id="cdMins" class="text-lg sm:text-xl font-bold text-olive tabular-nums leading-tight">00</div>
+                <div class="text-[9px] uppercase tracking-wider text-muted">Phút</div>
+              </div>
+              <div class="bg-white/95 border border-sage/30 rounded-lg py-1.5 text-center shadow-xs">
+                <div id="cdSecs" class="text-lg sm:text-xl font-bold text-olive tabular-nums leading-tight">00</div>
+                <div class="text-[9px] uppercase tracking-wider text-muted">Giây</div>
+              </div>
+            </div>
+            <p id="countdownDoneMsg" class="hidden text-xs sm:text-sm font-semibold text-sagedeep mt-1">
+              Hôm nay là ngày lễ tốt nghiệp của Đặng Tâm Nhã rồi! Hẹn gặp bạn nhé.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SPREAD 2: VINTAGE POSTCARD (100% Vietnamese, clean) -->
+      <div class="relative pt-2">
+        <div class="tape-soft -top-0.5 left-1/2 -translate-x-1/2 -rotate-2"></div>
+
+        <div class="postcard rounded-lg p-6 sm:p-8 md:rotate-[-0.6deg] transition-transform duration-300 hover:rotate-0">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
+
+            <!-- Left Column -->
+            <div class="md:col-span-6 flex flex-col justify-between pb-5 border-b md:pb-0 md:border-b-0 md:pr-6 md:border-r border-sage/30">
+              <div>
+                <p class="text-[11px] uppercase tracking-[0.24em] font-semibold text-sagedeep mb-2">
+                  Bưu thiếp gửi riêng
+                </p>
+                <p class="font-script text-2xl text-ink">
+                  Thân gửi, <span id="guestNamePostcard" class="text-sagedeep">—</span>
+                </p>
+                <div id="generalInviteMsg" class="mt-3.5 font-editorial text-base sm:text-lg text-ink/90 leading-relaxed"></div>
+              </div>
+              <p class="mt-5 text-[11px] tracking-[0.2em] text-muted uppercase">
+                27 . 12 . 2026 — Hẹn gặp bạn nhé
+              </p>
+            </div>
+
+            <!-- Right Column -->
+            <div class="md:col-span-6 flex flex-col justify-between gap-4">
+              <div id="guestNoteBox">
+                <p class="text-[10px] uppercase tracking-[0.22em] text-sagedeep font-bold mb-1.5">
+                  Lời nhắn riêng cho bạn
+                </p>
+                <div class="bg-creamivory/80 border border-sage/25 rounded-lg p-3.5">
+                  <p id="guestNoteDisplay" class="font-editorial italic text-base sm:text-lg text-ink leading-relaxed"></p>
+                </div>
+              </div>
+
+              <div class="text-right">
+                <p class="font-editorial text-sm text-muted">Thân mến,</p>
+                <p id="graduateNameDisplay" class="font-script text-2xl text-olive leading-tight">
+                  Đặng Tâm Nhã
+                </p>
+              </div>
+
+              <!-- RSVP -->
+              <div class="pt-3 border-t border-dashed border-sage/35 no-print">
+                <p class="text-xs font-semibold text-ink mb-2">Xác nhận lịch hẹn 27/12 cùng Nhã:</p>
+                <div class="flex flex-col sm:flex-row gap-2">
+                  <button id="rsvpYesBtn" type="button"
+                    class="btn-olive flex-1 py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i data-lucide="heart" class="w-3.5 h-3.5"></i>
+                    <span>Mình sẽ đến!</span>
+                  </button>
+                  <button id="rsvpNoBtn" type="button"
+                    class="flex-1 py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold bg-paper hover:bg-creamivory border border-sage/40 text-muted hover:text-ink transition flex items-center justify-center gap-1.5 cursor-pointer">
+                    <i data-lucide="clock-alert" class="w-3.5 h-3.5"></i>
+                    <span>Mình bận mất rồi</span>
+                  </button>
+                </div>
+                <p id="rsvpStatusText" class="hidden mt-2 text-xs font-medium px-3 py-1.5 rounded-lg inline-flex items-center gap-1.5"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      </div>
+
+      <!-- SPREAD 3: INTERACTIVE CAMPUS MAP (227 Nguyễn Văn Cừ) -->
+      <div class="lace-card rounded-2xl p-5 sm:p-7 relative">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 mb-4 px-1">
+          <div>
+            <p class="text-[11px] uppercase tracking-[0.24em] font-semibold text-sagedeep">
+              Sơ đồ trường & Điểm hẹn
+            </p>
+            <h3 class="font-serif text-xl sm:text-2xl font-bold text-ink mt-0.5 leading-snug">
+              227 Nguyễn Văn Cừ • Quận 5
+            </h3>
+          </div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-butter/80 border border-sage/30 text-xs font-semibold text-ink w-fit">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-600 inline-block"></span>
+            Nhã đứng giữa Tòa B &amp; Cột cờ
+          </span>
+        </div>
+
+        <!-- Clean SVG Campus Map matching palette (#91AD6C, #E1F492, #F8F9D7, #F9E280, #3E4B2F) -->
+        <div class="rounded-xl bg-[#FAF8EF] border border-sage/35 p-2 sm:p-4 overflow-x-auto">
+          <svg viewBox="0 0 760 568" class="w-full h-auto min-w-[300px] select-none" role="img" aria-label="Sơ đồ trường 227 Nguyễn Văn Cừ và vị trí đứng của Đặng Tâm Nhã">
+            <defs>
+              <style>
+                .map-bldg { fill: #FFFFFF; stroke: #91AD6C; stroke-width: 1.8; }
+                .map-soft { fill: #F8F9D7; stroke: #91AD6C; stroke-width: 1.5; }
+                .map-park { fill: #E1F492; stroke: #5A723D; stroke-width: 1.8; transition: fill 0.18s ease; }
+                .map-park:hover { fill: #F9E280; cursor: pointer; }
+                .map-road { fill: #EAE6D6; stroke: #B5BC9E; stroke-width: 1.5; }
+                .map-text { fill: #1F2618; font-family: "Be Vietnam Pro", sans-serif; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+                .map-sub  { fill: #4A573C; font-family: "Be Vietnam Pro", sans-serif; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+                .map-pbadge { fill: #3E4B2F; }
+                .map-ptext { fill: #FAF8F0; font-family: "Be Vietnam Pro", sans-serif; font-weight: 700; font-size: 12.5px; text-anchor: middle; dominant-baseline: central; }
+              </style>
+            </defs>
+
+            <!-- Balanced outer campus ground (x: 78 → 682, width: 604) -->
+            <rect x="78" y="16" width="604" height="390" rx="14" fill="#F2F0E2" stroke="rgba(145,173,108,0.32)" stroke-width="1.5"/>
+
+            <!-- Left parking strip: ĐH Sư phạm TP.HCM (symmetric 14px gap) -->
+            <a href="https://www.google.com/maps/search/?api=1&query=Truong+Dai+hoc+Su+pham+TPHCM+280+An+Duong+Vuong" target="_blank" rel="noopener noreferrer">
+              <rect x="14" y="16" width="50" height="390" rx="10" class="map-park"/>
+              <text x="39" y="196" class="map-sub" font-size="12.5" transform="rotate(-90 39 196)">ĐH Sư phạm TP.HCM</text>
+              <circle cx="39" cy="380" r="14" class="map-pbadge"/>
+              <text x="39" y="380" class="map-ptext">P</text>
+            </a>
+
+            <!-- Right parking strip: THPT chuyên Lê Hồng Phong (symmetric 14px gap) -->
+            <a href="https://www.google.com/maps/search/?api=1&query=THPT+Chuyen+Le+Hong+Phong+TPHCM" target="_blank" rel="noopener noreferrer">
+              <rect x="696" y="16" width="50" height="390" rx="10" class="map-park"/>
+              <text x="721" y="196" class="map-sub" font-size="12.5" transform="rotate(-90 721 196)">THPT chuyên Lê Hồng Phong</text>
+              <circle cx="721" cy="380" r="14" class="map-pbadge"/>
+              <text x="721" y="380" class="map-ptext">P</text>
+            </a>
+
+            <!-- Top-left corner buildings aligned cleanly with campus padding (x=94) -->
+            <rect x="94" y="28" width="74" height="34" rx="6" class="map-bldg"/>
+            <text x="131" y="45" class="map-text" font-size="12.5">GĐ 2</text>
+
+            <rect x="94" y="72" width="74" height="44" rx="6" class="map-bldg"/>
+            <text x="131" y="94" class="map-text" font-size="14">H</text>
+
+            <!-- Top: Tòa F (x: 180 → 666, width: 486, symmetric 16px right margin) -->
+            <rect x="180" y="72" width="486" height="44" rx="6" class="map-bldg"/>
+            <text x="423" y="94" class="map-text" font-size="16">Tòa F</text>
+            <rect x="190" y="81" width="38" height="26" rx="5" class="map-soft"/>
+            <text x="209" y="94" class="map-sub" font-size="10.5">WC</text>
+
+            <!-- Subtle axis guide down courtyard centerline (x=436) -->
+            <line x1="436" y1="122" x2="436" y2="412" stroke="rgba(145,173,108,0.22)" stroke-width="1.5" stroke-dasharray="4 6"/>
+
+            <!-- Middle Row (top: 132, height: 158, bottom: 290) -->
+            <!-- Tòa C -->
+            <rect x="180" y="132" width="46" height="158" rx="6" class="map-bldg"/>
+            <text x="203" y="211" class="map-text" font-size="15.5">C</text>
+
+            <!-- Khu tự học -->
+            <rect x="238" y="132" width="80" height="102" rx="6" class="map-soft"/>
+            <text x="278" y="174" class="map-text" font-size="12.5">Khu</text>
+            <text x="278" y="192" class="map-text" font-size="12.5">tự học</text>
+            <!-- WC below Khu tự học -->
+            <rect x="280" y="264" width="38" height="26" rx="5" class="map-soft"/>
+            <text x="299" y="277" class="map-sub" font-size="10.5">WC</text>
+
+            <!-- Tòa B (x: 330 → 376) -->
+            <rect x="330" y="132" width="46" height="158" rx="6" class="map-bldg"/>
+            <text x="353" y="211" class="map-text" font-size="15.5">B</text>
+
+            <!-- Tòa A (x: 496 → 542) — Courtyard center is EXACTLY (376+496)/2 = 436 -->
+            <rect x="496" y="132" width="46" height="158" rx="6" class="map-bldg"/>
+            <text x="519" y="211" class="map-text" font-size="15.5">A</text>
+
+            <!-- Tòa E (x: 620 → 666, flush right with Tòa F!) -->
+            <rect x="620" y="132" width="46" height="158" rx="6" class="map-bldg"/>
+            <text x="643" y="211" class="map-text" font-size="15.5">E</text>
+            <!-- WC below Tòa E -->
+            <rect x="624" y="302" width="38" height="24" rx="5" class="map-soft"/>
+            <text x="643" y="314" class="map-sub" font-size="10.5">WC</text>
+
+            <!-- Lower Row (top: 308, bottom: 394) -->
+            <!-- Tòa I (flush left with Tòa C: x=180, width=138 → aligns with Khu tự học right edge 318!) -->
+            <rect x="180" y="310" width="138" height="78" rx="6" class="map-bldg"/>
+            <text x="249" y="349" class="map-text" font-size="16">Tòa I</text>
+
+            <!-- GĐ 2 (right lower, flush left with Tòa A: x=496) -->
+            <rect x="496" y="310" width="112" height="44" rx="6" class="map-bldg"/>
+            <text x="552" y="332" class="map-text" font-size="13.5">GĐ 2</text>
+
+            <!-- Văn phòng thông tin (centered neatly under GĐ 2) -->
+            <rect x="496" y="362" width="112" height="32" rx="6" class="map-soft"/>
+            <text x="552" y="378" class="map-sub" font-size="10">VP thông tin</text>
+
+            <!-- Cột cờ (Flagpole) centered EXACTLY on courtyard axis x=436 -->
+            <circle cx="436" cy="272" r="19" fill="#FFFFFF" stroke="#91AD6C" stroke-width="1.8"/>
+            <rect x="424" y="264" width="24" height="15" rx="2" fill="#C83E3B"/>
+            <polygon points="436,267 437.4,270.6 441.2,270.6 438.1,272.9 439.3,276.6 436,274.3 432.7,276.6 433.9,272.9 430.8,270.6 434.6,270.6" fill="#F9E280"/>
+            <text x="436" y="303" class="map-sub" font-size="11">Cột cờ</text>
+
+            <!-- ĐẶNG TÂM NHÃ STANDING SPOT (right beside Tòa B & Cột cờ, NO overlap!) -->
+            <g>
+              <line x1="436" y1="196" x2="404" y2="232" stroke="#3E4B2F" stroke-width="1.5" stroke-dasharray="3 3"/>
+              <circle cx="399" cy="238" r="13" fill="rgba(225, 29, 72, 0.34)" class="pin-pulse"/>
+              <circle cx="399" cy="238" r="10" fill="#E11D48" stroke="#FFFFFF" stroke-width="2.5"/>
+              <circle cx="399" cy="238" r="3" fill="#F9E280"/>
+              <!-- Callout pill centered neatly inside open courtyard (x: 382 → 490) -->
+              <rect x="382" y="168" width="108" height="28" rx="14" fill="#3E4B2F" stroke="#F9E280" stroke-width="1.5"/>
+              <text x="436" y="182" fill="#F8F9D7" font-family="Be Vietnam Pro, sans-serif" font-size="11" font-weight="700" text-anchor="middle" dominant-baseline="central">Tâm Nhã ★</text>
+            </g>
+
+            <!-- Front Gate Fence (matches campus ground x: 78 → 682) -->
+            <line x1="78" y1="428" x2="682" y2="428" stroke="#4A573C" stroke-width="2" stroke-dasharray="10 6"/>
+
+            <!-- Cổng chính centered EXACTLY with courtyard axis x=436 (x: 376 → 496) -->
+            <rect x="376" y="412" width="120" height="32" rx="8" fill="#3E4B2F"/>
+            <text x="436" y="428" fill="#F8F9D7" font-family="Be Vietnam Pro, sans-serif" font-size="13" font-weight="700" text-anchor="middle" dominant-baseline="central">Cổng chính ▲</text>
+
+            <!-- Bãi xe trường aligned flush right with Tòa E (x: 554 → 666) -->
+            <a href="https://www.google.com/maps/search/?api=1&query=227+Nguyen+Van+Cu+Quan+5+TPHCM" target="_blank" rel="noopener noreferrer">
+              <rect x="554" y="412" width="112" height="32" rx="8" class="map-park"/>
+              <text x="596" y="428" class="map-text" font-size="12.5">Bãi xe</text>
+              <circle cx="646" cy="428" r="11" class="map-pbadge"/>
+              <text x="646" y="428" class="map-ptext" font-size="11">P</text>
+            </a>
+
+            <!-- Đường Nguyễn Văn Cừ (full width aligned with outer parking strips) -->
+            <rect x="14" y="460" width="732" height="38" rx="8" class="map-road"/>
+            <text x="380" y="479" class="map-text" font-size="14" font-weight="700">Đường Nguyễn Văn Cừ</text>
+
+            <!-- Nowzone Parking aligned cleanly flush right with campus (x: 520 → 666) -->
+            <a href="https://www.google.com/maps/search/?api=1&query=Nowzone+Fashion+Mall+Nguyen+Van+Cu" target="_blank" rel="noopener noreferrer">
+              <rect x="520" y="510" width="146" height="44" rx="10" class="map-park"/>
+              <text x="574" y="532" class="map-text" font-size="14">Nowzone</text>
+              <circle cx="642" cy="532" r="13" class="map-pbadge"/>
+              <text x="642" y="532" class="map-ptext">P</text>
+            </a>
+          </svg>
+        </div>
+
+        <!-- Legend & Quick Google Maps Buttons -->
+        <div class="mt-4 flex flex-wrap items-center justify-between gap-3 px-1">
+          <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-xs text-muted font-medium">
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-3 h-3 rounded-full bg-rose-600 ring-2 ring-butter inline-block"></span>
+              Vị trí Tâm Nhã đứng
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="w-4 h-4 rounded-full bg-olive text-creamivory text-[9px] font-bold inline-flex items-center justify-center">P</span>
+              Ô xanh: bấm mở Google Maps
+            </span>
+            <span class="inline-flex items-center gap-1.5">
+              <span class="px-1.5 py-0.5 rounded-sm bg-creamivory border border-sage/50 text-[10px] font-bold text-ink">WC</span>
+              Nhà vệ sinh
+            </span>
+          </div>
+
+          <a href="https://www.google.com/maps/search/?api=1&query=227+Nguyen+Van+Cu+Quan+5+TPHCM" target="_blank" rel="noopener noreferrer"
+            class="btn-olive inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold no-print">
+            <i data-lucide="map-pin" class="w-3.5 h-3.5"></i>
+            <span>Chỉ đường tới trường</span>
+          </a>
+        </div>
+
+        <!-- Contact Strip for Host & Support -->
+        <div id="contactStrip" class="mt-4 pt-4 border-t border-dashed border-sage/40">
+          <p class="text-[11px] uppercase tracking-[0.2em] font-semibold text-sagedeep mb-2.5 flex items-center gap-1.5">
+            <i data-lucide="phone-call" class="w-3.5 h-3.5"></i>
+            <span>Liên hệ khi đến nơi / cần tìm Nhã</span>
+          </p>
+          <div id="contactCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        </div>
+      </div>
+
+      <!-- Bottom Utility Bar -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 no-print">
+        <button id="addCalendarBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-paper hover:bg-white border border-sage/40 text-xs font-semibold text-olive shadow-md transition cursor-pointer">
+          <i data-lucide="calendar-plus" class="w-3.5 h-3.5 text-sagedeep"></i>
+          <span>Thêm vào lịch</span>
+        </button>
+        <button id="downloadCardBtn" type="button"
+          class="btn-olive inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-semibold transition cursor-pointer">
+          <i data-lucide="download" class="w-3.5 h-3.5"></i>
+          <span>Tải thiệp về máy (.PNG)</span>
+        </button>
+        <button id="printCardBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-paper hover:bg-white border border-sage/40 text-xs font-semibold text-olive shadow-md transition cursor-pointer">
+          <i data-lucide="printer" class="w-3.5 h-3.5 text-sagedeep"></i>
+          <span>In / Lưu PDF</span>
+        </button>
+        <button id="backToGateBtn" type="button"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-butter/90 hover:bg-butter border border-white/60 text-xs font-semibold text-ink shadow-md transition cursor-pointer">
+          <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i>
+          <span>Nhập mã khác</span>
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Clean Footer -->
+  <footer class="relative z-10 text-center py-4 px-4 text-[11px] text-creamivory/95 no-print">
+    Thiệp mời tốt nghiệp • <span class="font-semibold">Đặng Tâm Nhã</span> • 27/12/2026
+  </footer>
+
+  <!-- Khung nhập khóa quản trị (khi chạy ngoài Claude) -->
+  <div id="adminKeyModal" class="hidden fixed inset-0 z-[60] flex items-center justify-center p-4 bg-[#232A1B]/75 backdrop-blur-xs no-print">
+    <div class="bg-[#FAF8F0] rounded-2xl border-2 border-sage/50 w-full max-w-sm p-5 space-y-3 shadow-xl">
+      <p class="font-serif font-bold text-ink text-lg">Đăng nhập quản trị</p>
+      <input id="adminKeyInput" type="password" autocomplete="off" placeholder="Khóa quản trị" class="w-full px-3 py-2 rounded-lg border border-sage/40 bg-white text-base focus:outline-hidden focus:border-olive" />
+      <p id="adminKeyErr" class="hidden text-xs text-rose-600"></p>
+      <div class="flex justify-end gap-2">
+        <button id="adminKeyCancel" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-sage/40 text-muted cursor-pointer">Đóng</button>
+        <button id="adminKeyBtn" type="button" class="btn-olive px-4 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Vào quản trị</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= ADMIN / GUEST MANAGER MODAL ================= -->
+  <div id="adminModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-2.5 sm:p-5 bg-[#232A1B]/70 backdrop-blur-xs no-print">
+    <div class="bg-[#FAF8F0] rounded-2xl border-2 border-sage/50 w-full max-w-3xl max-h-[90dvh] flex flex-col overflow-hidden shadow-[0_28px_64px_-16px_rgba(16,22,10,0.65)]">
+      <!-- Cohesive Olive Stationery Header -->
+      <div class="px-5 sm:px-6 py-4 flex items-center justify-between bg-linear-to-r from-[#343E27] to-[#465336] border-b border-butter/30 shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-butter/20 border border-butter/45 text-butter flex items-center justify-center shrink-0">
+            <i data-lucide="users" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <h3 class="font-serif font-bold text-paper text-base sm:text-lg leading-snug truncate">Quản lý khách mời &amp; giờ hẹn</h3>
+            <p class="text-[11px] sm:text-xs text-creamivory/90 truncate">Sửa từng người, nhập file CSV, ảnh Polaroid &amp; SĐT liên hệ</p>
+          </div>
+        </div>
+        <button id="closeAdminBtn" type="button" aria-label="Đóng quản lý khách" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-paper transition cursor-pointer shrink-0 ml-2">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Cohesive Tab Bar -->
+      <div class="px-4 sm:px-6 pt-2.5 pb-0 flex gap-1.5 border-b border-sage/30 bg-[#EFECE0] overflow-x-auto shrink-0">
+        <button data-admin-tab="guests" type="button" class="admin-tab px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 transition whitespace-nowrap cursor-pointer">
+          Danh sách khách (<span id="adminGuestCount">0</span>)
+        </button>
+        <button data-admin-tab="import" type="button" class="admin-tab px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 transition whitespace-nowrap cursor-pointer">
+          Nhập / Xuất file
+        </button>
+        <button data-admin-tab="event" type="button" class="admin-tab px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 transition whitespace-nowrap cursor-pointer">
+          Thông tin lễ &amp; Ảnh
+        </button>
+        <button data-admin-tab="rsvp" type="button" class="admin-tab px-3.5 py-2 text-xs sm:text-sm font-semibold rounded-t-xl border-b-2 transition whitespace-nowrap cursor-pointer">
+          Phản hồi tham dự
+        </button>
+      </div>
+
+      <!-- Scrollable Body with min-h-0 fix for mobile browsers -->
+      <div class="p-4 sm:p-6 overflow-y-auto nice-scroll flex-1 min-h-0 space-y-5 bg-[#FAF8F0]">
+
+        <!-- TAB 1: GUESTS -->
+        <div id="tab-guests" class="space-y-4">
+          <form id="guestForm" class="rounded-xl bg-[#FFFEFA] border border-sage/35 shadow-xs p-4 space-y-3 shadow-xs">
+            <div class="flex items-center justify-between">
+              <p id="guestFormTitle" class="text-xs sm:text-sm font-bold text-ink flex items-center gap-1.5">
+                <i data-lucide="user-plus" class="w-4 h-4 text-sagedeep"></i>
+                <span>Thêm khách mời mới</span>
+              </p>
+              <button id="cancelEditBtn" type="button" class="hidden text-xs font-medium text-muted hover:text-ink underline cursor-pointer">Hủy sửa</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              <div>
+                <label class="block text-[11px] font-semibold text-muted mb-1">Mã code *</label>
+                <input id="fCode" type="text" required placeholder="VD: ABC12 (chỉ chữ và số)" class="w-full px-3 py-2 rounded-lg border border-sage/35 bg-white text-base sm:text-sm uppercase font-mono focus:outline-hidden focus:border-olive focus:ring-2 focus:ring-limepastel/70" />
+              </div>
+              <div class="sm:col-span-1 lg:col-span-2">
+                <label class="block text-[11px] font-semibold text-muted mb-1">Tên khách mời *</label>
+                <input id="fName" type="text" required placeholder="VD: Nguyễn Minh An" class="w-full px-3 py-2 rounded-lg border border-sage/35 bg-white text-base sm:text-sm focus:outline-hidden focus:border-olive focus:ring-2 focus:ring-limepastel/70" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-muted mb-1">Khung giờ hẹn *</label>
+                <input id="fTime" type="text" required placeholder="VD: 08:30 – 09:30" class="w-full px-3 py-2 rounded-lg border border-sage/35 bg-white text-base sm:text-sm focus:outline-hidden focus:border-olive focus:ring-2 focus:ring-limepastel/70" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="sm:col-span-3">
+                <label class="block text-[11px] font-semibold text-muted mb-1">Lời nhắn riêng</label>
+                <input id="fNote" type="text" placeholder="VD: Nhớ mặc đồ tone xanh rêu vàng kem chụp ảnh chung nha!" class="w-full px-3 py-2 rounded-lg border border-sage/35 bg-white text-base sm:text-sm focus:outline-hidden focus:border-olive focus:ring-2 focus:ring-limepastel/70" />
+              </div>
+            </div>
+            <div class="flex justify-end pt-1">
+              <button type="submit" class="btn-olive px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="save" class="w-3.5 h-3.5"></i>
+                <span id="guestFormSubmitLabel">Lưu khách mời</span>
+              </button>
+            </div>
+          </form>
+
+          <div class="relative">
+            <i data-lucide="search" class="w-4 h-4 text-muted absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="adminSearch" type="text" placeholder="Tìm theo tên, mã code hoặc giờ hẹn..." class="w-full pl-9 pr-4 py-2 rounded-lg bg-white border border-sage/30 text-base sm:text-sm focus:outline-hidden focus:border-olive focus:ring-2 focus:ring-limepastel/70" />
+          </div>
+
+          <div class="rounded-xl border border-sage/35 bg-[#FFFEFA] overflow-hidden shadow-xs">
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse text-xs sm:text-sm">
+                <thead>
+                  <tr class="bg-[#E1F492]/45 text-ink border-b border-sage/30">
+                    <th class="px-3.5 py-2.5 font-semibold">Mã</th>
+                    <th class="px-3.5 py-2.5 font-semibold">Khách mời</th>
+                    <th class="px-3.5 py-2.5 font-semibold">Giờ hẹn (27/12)</th>
+                    <th class="px-3.5 py-2.5 font-semibold text-center">Phản hồi</th>
+                    <th class="px-3.5 py-2.5 font-semibold text-right">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="adminGuestTbody" class="divide-y divide-sage/15"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 2: IMPORT / EXPORT -->
+        <div id="tab-import" class="hidden space-y-4">
+          <div class="rounded-xl bg-[#FFFEFA] border border-sage/35 shadow-xs p-4 space-y-3">
+            <h4 class="font-bold text-sm text-ink flex items-center gap-2">
+              <i data-lucide="upload" class="w-4 h-4 text-sagedeep"></i>
+              Nhập nhanh từ file CSV hoặc dán từ Excel
+            </h4>
+            <p class="text-xs text-muted leading-relaxed">
+              Mỗi dòng theo thứ tự: <code class="px-1.5 py-0.5 rounded-sm bg-limepastel/55 text-ink font-mono">code, tên khách mời, giờ hẹn, lời nhắn</code>
+              (chấp nhận dấu phẩy hoặc Tab khi copy từ Google Sheets / Excel).
+            </p>
+            <div class="flex flex-wrap gap-2">
+              <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-limepastel/70 hover:bg-limepastel border border-sage/35 text-xs font-semibold text-ink cursor-pointer transition">
+                <i data-lucide="file-spreadsheet" class="w-4 h-4 text-sagedeep"></i>
+                <span>Chọn file .CSV</span>
+                <input id="csvFileInput" type="file" accept=".csv,.txt" class="hidden" />
+              </label>
+              <button id="downloadSampleCsvBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-paper hover:bg-creamivory border border-sage/35 text-xs font-semibold text-ink cursor-pointer transition">
+                <i data-lucide="download" class="w-4 h-4 text-sagedeep"></i>
+                <span>Tải file mẫu CSV</span>
+              </button>
+            </div>
+            <textarea id="bulkImportText" rows="5"
+              placeholder="Ví dụ:&#10;THAO27, Trần Phương Thảo, 09:00 – 10:00, Bạn cấp 3, Mang nón tốt nghiệp chụp ảnh nha!&#10;HUY27, Lê Gia Huy, 10:00 – 11:00, Bạn đại học, Hẹn ở cổng chính!"
+              class="w-full p-3 rounded-lg border border-sage/35 bg-white text-xs sm:text-sm font-mono focus:outline-hidden focus:border-olive"></textarea>
+            <div class="flex flex-wrap items-center justify-end gap-2">
+              <button id="importMergeBtn" type="button" class="px-3.5 py-2 rounded-lg bg-paper hover:bg-creamivory border border-sage/40 text-xs font-semibold text-ink cursor-pointer transition">
+                Gộp thêm vào danh sách
+              </button>
+              <button id="importReplaceBtn" type="button" class="btn-olive px-3.5 py-2 rounded-lg text-xs font-semibold cursor-pointer">
+                Thay thế toàn bộ danh sách
+              </button>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[#FFFEFA] border border-sage/35 shadow-xs p-4 space-y-3">
+            <h4 class="font-bold text-sm text-ink flex items-center gap-2">
+              <i data-lucide="code-2" class="w-4 h-4 text-sagedeep"></i>
+              Sao lưu & xuất dữ liệu
+            </h4>
+            <div class="flex flex-wrap gap-2">
+              <button id="exportCsvBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-paper hover:bg-creamivory border border-sage/35 text-xs font-semibold text-ink cursor-pointer transition">
+                <i data-lucide="file-down" class="w-4 h-4 text-sagedeep"></i>
+                <span>Xuất file CSV</span>
+              </button>
+              <button id="copyJsonBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-butter/75 hover:bg-butter border border-butter text-xs font-semibold text-ink cursor-pointer transition">
+                <i data-lucide="copy" class="w-4 h-4 text-sagedeep"></i>
+                <span>Copy mã JSON danh sách</span>
+              </button>
+              <button id="resetDefaultBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-xs font-semibold text-rose-700 cursor-pointer transition">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                <span>Khôi phục dữ liệu mẫu</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TAB 3: EVENT SETTINGS & PHOTO -->
+        <div id="tab-rsvp" class="hidden space-y-3">
+          <div id="rsvpStats" class="grid grid-cols-3 gap-2"></div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="rsvpRefreshBtn" type="button" class="btn-olive px-3 py-1.5 rounded-lg text-xs font-semibold cursor-pointer">Tải lại</button>
+            <button id="rsvpExportBtn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white border border-sage/40 text-olive hover:bg-limepastel/60 cursor-pointer">Xuất CSV</button>
+            <span id="rsvpBackendNote" class="text-[11px] text-muted"></span>
+          </div>
+          <div class="rounded-xl border border-sage/30 bg-white overflow-hidden"><div id="rsvpList" class="divide-y divide-sage/20 max-h-[45vh] overflow-y-auto"></div></div>
+        </div>
+
+        <div id="tab-event" class="hidden space-y-4">
+          <div class="rounded-xl bg-[#FFFEFA] border border-sage/35 shadow-xs p-4 flex flex-col sm:flex-row items-center gap-4">
+            <div class="w-20 h-24 rounded-md border border-sage/35 bg-creamivory overflow-hidden flex items-center justify-center shrink-0">
+              <img id="adminPhotoPreview" alt="Ảnh hiện tại" class="w-full h-full object-cover" />
+            </div>
+            <div class="flex-1 text-center sm:text-left">
+              <h4 class="font-bold text-sm text-ink">Ảnh chân dung trên thẻ Polaroid</h4>
+              <p class="text-xs text-muted mt-0.5 mb-2.5">Mặc định dùng ảnh bó hoa tốt nghiệp. Bạn có thể thay bằng ảnh thật của Đặng Tâm Nhã.</p>
+              <div class="flex flex-wrap justify-center sm:justify-start gap-2">
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-limepastel/75 hover:bg-limepastel border border-sage/35 text-xs font-semibold text-ink cursor-pointer">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                  <span>Đổi ảnh</span>
+                  <input id="photoFileInput" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="removePhotoBtn" type="button" class="px-3 py-1.5 rounded-lg bg-paper hover:bg-creamivory border border-sage/30 text-xs font-semibold text-muted hover:text-ink cursor-pointer">
+                  Dùng lại ảnh hoa mặc định
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="rounded-xl bg-[#FFFEFA] border border-sage/35 shadow-xs p-4 flex flex-col sm:flex-row items-center gap-4">
+            <div class="w-24 h-[4.5rem] rounded-md border border-sage/35 bg-creamivory overflow-hidden flex items-center justify-center shrink-0">
+              <img id="adminEnvPreview" alt="Ảnh phong bì hiện tại" class="w-full h-full object-cover" />
+            </div>
+            <div class="flex-1 text-center sm:text-left">
+              <h4 class="font-bold text-sm text-ink">Ảnh trên phong bì (màn hình đầu tiên)</h4>
+              <p class="text-xs text-muted mt-0.5 mb-2.5">Ảnh phong bì xanh rêu mặc định. Bạn có thể thay bằng ảnh bất kỳ.</p>
+              <div class="flex flex-wrap justify-center sm:justify-start gap-2">
+                <label class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-limepastel/75 hover:bg-limepastel border border-sage/35 text-xs font-semibold text-ink cursor-pointer">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                  <span>Đổi ảnh</span>
+                  <input id="envFileInput" type="file" accept="image/*" class="hidden" />
+                </label>
+                <button id="removeEnvBtn" type="button" class="px-3 py-1.5 rounded-lg bg-paper hover:bg-creamivory border border-sage/30 text-xs font-semibold text-muted hover:text-ink cursor-pointer">
+                  Dùng lại ảnh phong bì mặc định
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <form id="eventForm" class="rounded-xl bg-[#FFFEFA] border border-sage/35 shadow-xs p-4 space-y-3">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-[11px] font-semibold text-muted mb-1">Tên người tốt nghiệp</label>
+                <input id="eGradName" type="text" required class="w-full px-3 py-2 rounded-lg border border-sage/35 bg-white text-base sm:text-sm focus:outline-hidden focus:border-olive focus:ring-2 focus:ring-limepastel/70" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-muted mb-1">Ngày diễn ra (hiển thị)</label>
+                <input id="eDateText" type="text" required class="w-full px-3 py-2 rounded-lg border border-sage/35 bg-white text-base sm:text-sm focus:outline-hidden focus:border-olive focus:ring-2 focus:ring-limepastel/70" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-muted mb-1">Địa điểm (tên trường / hội trường)</label>
+              <input id="eLocation" type="text" required class="w-full px-3 py-2 rounded-lg border border-sage/35 bg-white text-base sm:text-sm focus:outline-hidden focus:border-olive focus:ring-2 focus:ring-limepastel/70" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-muted mb-1">Địa chỉ chi tiết / ghi chú chỗ gửi xe</label>
+              <input id="eAddress" type="text" class="w-full px-3 py-2 rounded-lg border border-sage/35 bg-white text-base sm:text-sm focus:outline-hidden focus:border-olive focus:ring-2 focus:ring-limepastel/70" />
+            </div>
+            <div>
+              <label class="block text-[11px] font-semibold text-muted mb-1">Lời mời chung trên bưu thiếp</label>
+              <textarea id="eMessage" rows="7" class="w-full px-3 py-2 rounded-lg border border-sage/35 bg-white text-base sm:text-sm focus:outline-hidden focus:border-olive focus:ring-2 focus:ring-limepastel/70"></textarea>
+            </div>
+            <div class="pt-3 border-t border-dashed border-sage/35 space-y-2.5">
+              <p class="text-xs font-bold text-ink flex items-center gap-1.5">
+                <i data-lucide="phone-call" class="w-3.5 h-3.5 text-sagedeep"></i>
+                <span>Số điện thoại liên hệ hôm lễ</span>
+              </p>
+              <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                <div>
+                  <label class="block text-[11px] font-semibold text-muted mb-1">SĐT chủ lễ (Đặng Tâm Nhã)</label>
+                  <input id="eHostPhone" type="tel" placeholder="VD: 0901 234 567" class="w-full px-3 py-2 rounded-lg border border-sage/35 bg-white text-base sm:text-sm focus:outline-hidden focus:border-olive focus:ring-2 focus:ring-limepastel/70" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-muted mb-1">Tên người hỗ trợ</label>
+                  <input id="eSupportName" type="text" placeholder="VD: Minh Anh" class="w-full px-3 py-2 rounded-lg border border-sage/35 bg-white text-base sm:text-sm focus:outline-hidden focus:border-olive focus:ring-2 focus:ring-limepastel/70" />
+                </div>
+                <div>
+                  <label class="block text-[11px] font-semibold text-muted mb-1">SĐT người hỗ trợ</label>
+                  <input id="eSupportPhone" type="tel" placeholder="VD: 0912 345 678" class="w-full px-3 py-2 rounded-lg border border-sage/35 bg-white text-base sm:text-sm focus:outline-hidden focus:border-olive focus:ring-2 focus:ring-limepastel/70" />
+                </div>
+              </div>
+              <p class="text-[11px] text-muted">Khi điền số điện thoại, khách mời sẽ thấy nút <strong>Gọi</strong> và <strong>Zalo</strong> trực tiếp dưới sơ đồ trường.</p>
+            </div>
+            <div class="flex justify-end">
+              <button type="submit" class="btn-olive px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold inline-flex items-center gap-1.5 cursor-pointer">
+                <i data-lucide="check" class="w-4 h-4"></i>
+                <span>Lưu thông tin lễ</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast notifications -->
+  <div id="toastContainer" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 pointer-events-none"></div>
+

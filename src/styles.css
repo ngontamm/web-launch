@@ -156,3 +156,278 @@
     color: var(--color-foreground);
   }
 }
+
+/* Invitation palette and fonts (from the original design) */
+@theme {
+  --color-butter: oklch(0.9114 0.1212 96.48);
+  --color-limepastel: oklch(0.9316 0.1242 117.85);
+  --color-creamivory: oklch(0.9726 0.0443 108.57);
+  --color-paper: oklch(0.9785 0.0108 95.16);
+  --color-sage: oklch(0.7104 0.0944 127.59);
+  --color-sagedeep: oklch(0.5194 0.0825 128.87);
+  --color-olive: oklch(0.3932 0.0479 128.66);
+  --color-olivedark: oklch(0.3224 0.0345 128.78);
+  --color-ink: oklch(0.2570 0.0271 129.73);
+  --color-muted: oklch(0.4376 0.0456 129.03);
+  --font-sans: "Be Vietnam Pro", sans-serif;
+  --font-serif: "Newsreader", serif;
+  --font-editorial: "Newsreader", serif;
+  --font-script: "Playfair Display", serif;
+}
+
+@layer base {
+  /* Tailwind v3 default border colour, which the original markup relies on */
+  *, ::after, ::before, ::backdrop, ::file-selector-button { border-color: #e5e7eb; }
+}
+
+/* ===== Invitation styles (original stylesheet) ===== */
+    :root {
+      --butter: #F9E280;
+      --lime-pastel: #E1F492;
+      --cream-ivory: #F8F9D7;
+      --paper: #FAF8F0;
+      --sage: #91AD6C;
+      --sage-deep: #5A723D;
+      --olive: #3E4B2F;
+      --ink: #1F2618;
+    }
+
+    html, body {
+      min-height: 100%;
+      margin: 0;
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      font-family: 'Be Vietnam Pro', sans-serif;
+      overflow-x: hidden;
+      /* Deep olive woven linen scrapbook canvas (restored from v2) */
+      background-color: #465336;
+      background-image:
+        repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0px, rgba(255,255,255,0.025) 1px, transparent 1px, transparent 3px),
+        repeating-linear-gradient(90deg, rgba(0,0,0,0.04) 0px, rgba(0,0,0,0.04) 1px, transparent 1px, transparent 3px),
+        radial-gradient(circle at 20% 16%, rgba(145, 173, 108, 0.34), transparent 46%),
+        radial-gradient(circle at 86% 86%, rgba(249, 226, 128, 0.14), transparent 45%);
+    }
+
+    /* Consistent cream accent strip on wide desktops, clean full olive linen on mobile/tablet */
+    .cream-strip {
+      position: fixed;
+      inset: 0 auto 0 0;
+      width: clamp(0px, 11vw, 130px);
+      background-color: #F6F5E8;
+      background-image:
+        radial-gradient(rgba(145, 173, 108, 0.22) 1px, transparent 1px);
+      background-size: 22px 22px;
+      border-right: 1px solid rgba(145, 173, 108, 0.28);
+      pointer-events: none;
+      z-index: 0;
+      display: none;
+    }
+    @media (min-width: 1200px) {
+      .cream-strip { display: flex; }
+    }
+    /* Mobile horizontal spiral ring */
+    .spiral-ring-v {
+      width: 8px;
+      height: 20px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #393D35 0%, #B8BEB0 32%, #F2F4EE 52%, #7D8475 78%, #2E322B 100%);
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.38), inset 1px 0 0 rgba(255, 255, 255, 0.4);
+    }
+
+    /* Subtle marker highlights */
+    .marker-lime {
+      background: linear-gradient(180deg, transparent 35%, rgba(225, 244, 146, 0.88) 35%, rgba(225, 244, 146, 0.88) 95%, transparent 95%);
+      padding: 0 5px;
+    }
+
+    .marker-butter {
+      background: linear-gradient(180deg, transparent 34%, rgba(249, 226, 128, 0.84) 34%, rgba(249, 226, 128, 0.84) 95%, transparent 95%);
+      padding: 0 5px;
+    }
+
+    /* Refined lace-bordered invitation card (restored from v2, cleaner border) */
+    .lace-card {
+      background-color: #FCFBF6;
+      border: 1px solid rgba(145, 173, 108, 0.35);
+      outline: 1.5px dashed rgba(145, 173, 108, 0.45);
+      outline-offset: -10px;
+      box-shadow: 0 24px 52px -18px rgba(16, 22, 10, 0.58);
+    }
+
+    /* Dark album page & Spiral-bound notebook (restored from v2, refined) */
+    .dark-album-page {
+      background-color: #2B3026;
+      background-image:
+        radial-gradient(rgba(248, 249, 215, 0.04) 1px, transparent 1px),
+        linear-gradient(155deg, #343A2E 0%, #242920 100%);
+      background-size: 12px 12px, 100% 100%;
+    }
+
+    .notebook-page {
+      background-color: #FCFBF5;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 30px,
+        rgba(145, 173, 108, 0.18) 31px
+      );
+    }
+
+    /* Refined brushed metal spiral rings */
+    .spiral-ring {
+      width: 22px;
+      height: 8px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #393D35 0%, #B8BEB0 32%, #F2F4EE 52%, #7D8475 78%, #2E322B 100%);
+      box-shadow: 0 2px 3px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.45);
+      position: relative;
+    }
+
+    .polaroid {
+      background: #FFFFFF;
+      padding: 10px 10px 26px 10px;
+      box-shadow: 0 14px 28px -6px rgba(0, 0, 0, 0.44);
+      border: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .sticky-note {
+      background: linear-gradient(165deg, #FCFBF0 0%, #F4F1D8 100%);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.26);
+      border: 1px solid rgba(145, 173, 108, 0.22);
+    }
+
+    /* Vintage Postcard (restored from v2, cleaner) */
+    .postcard {
+      background-color: #FFFDF8;
+      border: 6px solid #91AD6C;
+      box-shadow: 0 24px 48px -18px rgba(16, 22, 10, 0.52);
+    }
+
+    /* Subtle translucent tape on top of postcard */
+    .tape-soft {
+      position: absolute;
+      width: 78px;
+      height: 20px;
+      background: rgba(248, 249, 215, 0.62);
+      border-left: 1px solid rgba(145, 173, 108, 0.25);
+      border-right: 1px solid rgba(145, 173, 108, 0.25);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.14);
+      pointer-events: none;
+      z-index: 20;
+    }
+
+    .btn-olive {
+      background: linear-gradient(135deg, #5F7742 0%, #3F4E2E 100%);
+      color: #F8F9D7;
+      box-shadow: 0 8px 18px -6px rgba(24, 34, 14, 0.58);
+      transition: all 0.22s ease;
+    }
+    .btn-olive:hover {
+      transform: translateY(-1px);
+      filter: brightness(1.07);
+      box-shadow: 0 12px 22px -6px rgba(24, 34, 14, 0.66);
+    }
+
+    .code-input {
+      background: #FFFFFF;
+      border: 1.5px solid #91AD6C;
+      letter-spacing: 0.22em;
+      transition: all 0.2s ease;
+    }
+    .code-input:focus {
+      outline: none;
+      border-color: #3E4B2F;
+      box-shadow: 0 0 0 4px rgba(225, 244, 146, 0.65);
+    }
+
+    @keyframes pinPulse {
+      0% { transform: scale(1); opacity: 0.75; }
+      70% { transform: scale(2.15); opacity: 0; }
+      100% { transform: scale(2.15); opacity: 0; }
+    }
+    .pin-pulse {
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: pinPulse 2s ease-out infinite;
+    }
+
+    @keyframes spreadEnter {
+      0% { opacity: 0; transform: translateY(18px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    /* ===== Hiệu ứng động ===== */
+    /* ===== Đồng bộ mọi thiết bị & chủ đề ===== */
+    :root { color-scheme: only light; box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+    html { scroll-padding-top: env(safe-area-inset-top, 0px); text-size-adjust: 100%; background-color: #465336; }
+    body { min-height: calc(100vh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important; min-height: calc(100dvh - env(safe-area-inset-top, 0px) - env(safe-area-inset-bottom, 0px)) !important; padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); color: #1F2618; -webkit-tap-highlight-color: transparent; }
+    img, canvas, svg, video { max-width: 100%; }
+    button, a, label, select, summary { touch-action: manipulation; }
+    input, select, textarea { color-scheme: light; color: #1F2618; font-family: inherit; max-width: 100%; }
+    input::placeholder, textarea::placeholder { color: #7B8668; opacity: 1; }
+    #toastContainer { bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px)) !important; max-width: calc(100vw - 24px); }
+    #adminModal { padding-top: max(10px, env(safe-area-inset-top, 0px)); padding-bottom: max(10px, env(safe-area-inset-bottom, 0px)); }
+    .table-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; max-width: 100%; }
+    .table-scroll > table { min-width: 560px; }
+    @media (max-width: 640px) { input, select, textarea { font-size: 16px !important; } }
+    @media (max-height: 480px) and (orientation: landscape) { main { padding-top: 12px !important; padding-bottom: 12px !important; } }
+    /* ===== Chồng giấy theo mẫu ===== */
+    .font-script { font-style: italic; font-weight: 600; letter-spacing: -0.01em; }
+    .paper-stack { position: relative; animation: floatSoft 6s ease-in-out infinite; padding: 0 0 4px; }
+    .paper-stack .paper-layer { position: absolute; inset: 0; border-radius: 3px; background: linear-gradient(160deg, #F1EDDF, #E4DEC9); box-shadow: 0 10px 22px -8px rgba(0,0,0,.5); }
+    .paper-stack .pl-1 { rotate: 2.2deg; translate: 5px 4px; }
+    .paper-stack .pl-2 { rotate: -3.2deg; translate: -6px 7px; background: linear-gradient(160deg, #EAE5D3, #DDD6BE); }
+    .paper-stack .pl-3 { rotate: 5deg; translate: 9px 10px; background: linear-gradient(160deg, #E3DCC6, #D5CDB2); }
+    .paper-stack .paper-front { position: relative; background: #F6F3EA; padding: 12px 12px 12px; animation: none; box-shadow: 0 16px 30px -8px rgba(0,0,0,.5); border-radius: 2px; }
+    .paper-stack .paper-clip { position: absolute; top: -14px; right: 14px; width: 24px; height: 62px; z-index: 3; filter: drop-shadow(0 2px 2px rgba(0,0,0,.35)); }
+    .reveal-ready .reveal:not(.in) { opacity: 0; translate: 0 26px; filter: blur(3px); }
+    .reveal { transition: opacity .8s ease, translate .8s cubic-bezier(.2,.7,.2,1), filter .8s ease; transition-delay: var(--d, 0ms); }
+    @keyframes floatSoft { 0%,100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+    @keyframes swayTape { 0%,100% { rotate: -1.2deg; } 50% { rotate: 1.2deg; } }
+    @keyframes markerSweep { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+    @keyframes sparkRise {
+      0% { translate: 0 0; scale: .4; opacity: 0; }
+      15% { opacity: .95; }
+      50% { scale: 1.15; opacity: .55; }
+      75% { opacity: .9; }
+      100% { translate: var(--dx, 30px) -112vh; scale: .6; opacity: 0; }
+    }
+    @keyframes shimmerGlow { 0%,100% { box-shadow: 0 0 0 0 rgba(249,226,128,0); } 50% { box-shadow: 0 0 22px 2px rgba(249,226,128,.35); } }
+    .polaroid { animation: floatSoft 6s ease-in-out infinite; }
+    .sticky-note { animation: floatSoft 7.5s ease-in-out 1s infinite; }
+    .tape-soft { animation: swayTape 5s ease-in-out infinite; transform-origin: center; }
+    .marker-lime, .marker-butter { background-repeat: no-repeat; background-position: left; animation: markerSweep 1.1s ease-out .5s both; }
+    #gateCard { animation: shimmerGlow 4.5s ease-in-out 1.2s infinite; }
+    button { transition: translate .2s ease, filter .2s ease, box-shadow .2s ease, background-color .2s ease; }
+    @media (hover: hover) { button:not(:disabled):hover { translate: 0 -2px; filter: brightness(1.04); } }
+    button:not(:disabled):active { translate: 0 1px; }
+    .lace-card, .notebook-page, .dark-album-page { transition: translate .4s ease, box-shadow .4s ease; }
+    @media (hover: hover) { .lace-card:hover, .notebook-page:hover, .dark-album-page:hover { translate: 0 -3px; } }
+    #petalLayer { position: fixed; inset: 0; overflow: hidden; pointer-events: none; z-index: 1; }
+    #petalLayer i { position: absolute; bottom: -14px; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; background: var(--c); box-shadow: 0 0 calc(var(--s) * 2) calc(var(--s) * .5) var(--c); opacity: 0; animation: sparkRise var(--t) ease-in-out var(--w) infinite; }
+    @media print { #petalLayer { display: none !important; } .reveal-ready .reveal:not(.in) { opacity: 1 !important; translate: none !important; filter: none !important; } }
+    .animate-spread {
+      animation: spreadEnter 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .animate-shake {
+      animation: shake 0.38s ease-in-out;
+    }
+
+    .nice-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
+    .nice-scroll::-webkit-scrollbar-thumb { background: rgba(145, 173, 108, 0.5); border-radius: 9999px; }
+
+    @media print {
+      body { background: #FFFFFF !important; }
+      .cream-strip, .no-print, #toastContainer, .tape-soft { display: none !important; }
+      .postcard, .notebook-page, .dark-album-page {
+        box-shadow: none !important;
+        transform: none !important;
+        page-break-inside: avoid;
+      }
+    }

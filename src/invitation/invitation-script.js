@@ -3,7 +3,7 @@
 import confetti from 'canvas-confetti';
 import { createIcons, ArrowLeft, CalendarHeart, CalendarPlus, Check, ClockAlert, Code2, Copy, Download, Eye, FileDown, FileSpreadsheet, Heart, MailOpen, MapPin, Pencil, Phone, PhoneCall, Printer, RotateCcw, Save, Search, Settings2, Trash2, Upload, UserPlus, Users, X } from 'lucide';
 import { saveRsvp, listRsvps, changeAdminPassword, lookupGuest, listGuests, saveGuests } from '../lib/rsvp.functions';
-import { textToRows, rowsToGuests, mergeGuests, syncGuests } from '../lib/guest-import';
+import { textToRows, htmlToRows, rowsToGuests, mergeGuests, syncGuests } from '../lib/guest-import';
 import envelopeAsset from '../assets/envelope.jpg.asset.json';
 import bouquetAsset from '../assets/bouquet.jpg.asset.json';
 
@@ -1308,10 +1308,18 @@ export function initInvitation() {
           if (/\.xlsx$/i.test(file.name)) {
             const { readSheet } = await import('read-excel-file/universal-single-thread');
             rows = await readSheet(file);
-          } else rows = textToRows(await file.text());
+          } else if (/\.zip$/i.test(file.name)) {
+            // Google Sheet tải về dạng "Trang web (.html)" là một tệp nén chứa trang tính.
+            const { unzipSync, strFromU8 } = await import('fflate');
+            const files = unzipSync(new Uint8Array(await file.arrayBuffer()));
+            const page = Object.keys(files).sort().find(n => /\.html?$/i.test(n));
+            if (!page) throw new Error('no sheet');
+            rows = htmlToRows(strFromU8(files[page]));
+          } else if (/\.html?$/i.test(file.name)) rows = htmlToRows(await file.text());
+          else rows = textToRows(await file.text());
           await importGuestItems(rowsToGuests(rows), file.name, true);
         } catch (err) {
-          showToast('Không đọc được file này. Bạn tải Google Sheet về dạng .xlsx hoặc .csv rồi thử lại nhé!', 'error');
+          showToast('Không đọc được file này. Bạn tải Google Sheet về dạng .xlsx, .csv hoặc trang web (.zip) rồi thử lại nhé!', 'error');
         }
       });
 

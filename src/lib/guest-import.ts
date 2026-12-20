@@ -25,8 +25,8 @@ type Field = keyof Guest;
 const HEADER_WORDS: Record<Field, string[]> = {
   code: ["code", "ma", "ma moi", "ma code", "ma khach"],
   name: ["name", "ten", "ho ten", "ho va ten", "ten khach", "ten khach moi", "khach moi"],
-  time: ["time", "gio", "gio hen", "thoi gian", "khung gio", "gio hen gap rieng"],
-  note: ["note", "loi nhan", "ghi chu", "loi nhan rieng", "nhan"],
+  time: ["time", "gio", "gio hen", "thoi gian", "khung gio", "gio hen gap rieng", "gio moi"],
+  note: ["note", "loi nhan", "ghi chu", "loi nhan rieng", "nhan", "loi ngo", "loi moi"],
 };
 
 function cellText(cell: unknown): string {
@@ -83,6 +83,16 @@ export function textToRows(text: string): string[][] {
   row.push(cur);
   rows.push(row);
   return rows.filter((r) => r.some((c) => c.trim() !== ""));
+}
+
+/** Reads the first table of a Google Sheet saved as a web page (.html) into rows of cells. */
+export function htmlToRows(html: string): string[][] {
+  const table = new DOMParser().parseFromString(html, "text/html").querySelector("table");
+  if (!table) return [];
+  table.querySelectorAll("br").forEach((br) => br.replaceWith("\n"));
+  return [...table.querySelectorAll("tr")]
+    .map((tr) => [...tr.querySelectorAll("td")].map((td) => td.textContent ?? ""))
+    .filter((r) => r.some((c) => c.trim() !== ""));
 }
 
 /**

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 
-import { mergeGuests, rowsToGuests, syncGuests, textToRows } from "@/lib/guest-import";
+import { htmlToRows, mergeGuests, rowsToGuests, syncGuests, textToRows } from "@/lib/guest-import";
 
 describe("reading a guest sheet", () => {
   it("matches columns by their header names, in any order", () => {
@@ -14,6 +14,17 @@ describe("reading a guest sheet", () => {
   it("reads code, name, time, note in order when there is no header", () => {
     expect(rowsToGuests(textToRows("HUY27\tLê Gia Huy\t10:00\tHẹn ở cổng"))).toEqual([
       { code: "HUY27", name: "Lê Gia Huy", time: "10:00", note: "Hẹn ở cổng" },
+    ]);
+  });
+  it("reads a Google Sheet saved as a web page, with the owner's column names", () => {
+    const html =
+      "<table><thead><tr><th></th><th>A</th></tr></thead><tbody>" +
+      "<tr><th>1</th><td>TT</td><td>TÊN</td><td>DIỆN</td><td>GIỜ MỜI</td><td>CODE</td><td>LỜI NGỎ</td></tr>" +
+      "<tr><th>2</th><td>1</td><td>Tuyết Nhi</td><td>LAB</td><td>10h30 - 12h00</td><td>tuyetnhi</td><td>Nhớ đến<br>nha</td></tr>" +
+      "<tr><th>3</th><td>2</td><td>Hoan</td><td>GHA</td><td>11h30 - 13h00</td><td></td><td></td></tr>" +
+      "</tbody></table>";
+    expect(rowsToGuests(htmlToRows(html))).toEqual([
+      { code: "TUYETNHI", name: "Tuyết Nhi", time: "10h30 - 12h00", note: "Nhớ đến nha" },
     ]);
   });
   it("skips rows without a code", () => {

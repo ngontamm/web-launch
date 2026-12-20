@@ -1,13 +1,13 @@
 // Ported from the original single-file invitation (vanilla DOM script).
 // Runs in the browser only; loaded with a dynamic import from the route.
 import confetti from 'canvas-confetti';
-import { createIcons, ArrowLeft, CalendarHeart, CalendarPlus, Check, ClockAlert, Code2, Copy, Download, Eye, FileDown, FileSpreadsheet, Heart, MailOpen, MapPin, Pencil, Phone, PhoneCall, Printer, RotateCcw, Save, Search, Settings2, Trash2, Upload, UserPlus, Users, X } from 'lucide';
+import { createIcons, ArrowLeft, CalendarHeart, CalendarPlus, Check, ClockAlert, Code2, Copy, Download, Eye, FileDown, FileSpreadsheet, Heart, LogOut, MailOpen, MapPin, Pencil, Phone, PhoneCall, Printer, RotateCcw, Save, Search, Settings2, Trash2, Upload, UserPlus, Users, X } from 'lucide';
 import { saveRsvp, listRsvps, changeAdminPassword, lookupGuest, listGuests, saveGuests } from '../lib/rsvp.functions';
 import { textToRows, htmlToRows, rowsToGuests, mergeGuests, syncGuests } from '../lib/guest-import';
 import envelopeAsset from '../assets/envelope.jpg.asset.json';
 import bouquetAsset from '../assets/bouquet.jpg.asset.json';
 
-const ICONS = { ArrowLeft, CalendarHeart, CalendarPlus, Check, ClockAlert, Code2, Copy, Download, Eye, FileDown, FileSpreadsheet, Heart, MailOpen, MapPin, Pencil, Phone, PhoneCall, Printer, RotateCcw, Save, Search, Settings2, Trash2, Upload, UserPlus, Users, X };
+const ICONS = { ArrowLeft, CalendarHeart, CalendarPlus, Check, ClockAlert, Code2, Copy, Download, Eye, FileDown, FileSpreadsheet, Heart, LogOut, MailOpen, MapPin, Pencil, Phone, PhoneCall, Printer, RotateCcw, Save, Search, Settings2, Trash2, Upload, UserPlus, Users, X };
 function refreshIcons() { createIcons({ icons: ICONS }); }
 
 export function initInvitation() {

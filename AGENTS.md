@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Invitation page
+- The home page is a ported single-file invitation: static markup in `src/invitation/markup.html` (injected by `src/routes/index.tsx`) driven by the vanilla DOM script `src/invitation/invitation-script.js`, loaded client-only. Edit those two files rather than rewriting the page in React, so it stays identical to the owner's original design.
+- Guest responses go through server functions in `src/lib/rsvp.functions.ts`; the table has no client access, and the list is returned only for the `ADMIN_KEY` secret.

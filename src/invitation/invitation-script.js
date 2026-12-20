@@ -2,6 +2,7 @@
 // Runs in the browser only; loaded with a dynamic import from the route.
 import confetti from 'canvas-confetti';
 import { createIcons, ArrowLeft, CalendarHeart, CalendarPlus, Check, ClockAlert, Code2, Copy, Download, Eye, FileDown, FileSpreadsheet, Heart, MailOpen, MapPin, Pencil, Phone, PhoneCall, Printer, RotateCcw, Save, Search, Settings2, Trash2, Upload, UserPlus, Users, X } from 'lucide';
+import { saveRsvp, listRsvps } from '../lib/rsvp.functions';
 import envelopeAsset from '../assets/envelope.jpg.asset.json';
 import bouquetAsset from '../assets/bouquet.jpg.asset.json';
 
@@ -35,7 +36,7 @@ export function initInvitation() {
     // ====== KẾT NỐI KHO LƯU TRỮ BÊN THỨ BA (tùy chọn) ======
     // Dán địa chỉ Web App (dạng https://script.google.com/macros/s/.../exec) vào endpoint.
     // Để trống thì trang chỉ lưu phản hồi trong trình duyệt của từng khách.
-    const BACKEND = { endpoint: '' };
+    const BACKEND = { endpoint: 'cloud' }; // phản hồi được lưu qua máy chủ của trang (Lovable Cloud)
     const STORAGE_KEY_GUESTS = 'tamnha_grad_guests_v2';
     const STORAGE_KEY_EVENT = 'tamnha_grad_event_v2';
     const STORAGE_KEY_RSVP = 'tamnha_grad_rsvp_v2';
@@ -588,21 +589,20 @@ export function initInvitation() {
     function backendOn() { return !!(BACKEND.endpoint && BACKEND.endpoint.trim()); }
     async function backendPost(payload) {
       try {
-        const r = await fetch(BACKEND.endpoint, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(payload) });
-        return await r.json();
+        return await saveRsvp({ data: { code: normalizeCode(payload.code), name: String(payload.name || '').slice(0, 120), time: String(payload.time || '').slice(0, 60), status: payload.status } });
       } catch (e) { return null; }
     }
     async function backendList(key) {
       try {
-        const url = BACKEND.endpoint + (BACKEND.endpoint.indexOf('?') >= 0 ? '&' : '?') + 'action=list&key=' + encodeURIComponent(key);
-        const j = await (await fetch(url)).json();
+        if (!key) return null;
+        const j = await listRsvps({ data: { key } });
         return j && j.ok && Array.isArray(j.rows) ? j.rows : null;
       } catch (e) { return null; }
     }
     function sendRsvpToBackend(status) {
       if (!backendOn() || !currentGuest) return;
       backendPost({ action: 'rsvp', code: currentGuest.code, name: currentGuest.name, time: currentGuest.time, status })
-        .then(r => { if (!(r && r.ok)) showToast('Chưa gửi được phản hồi lên kho lưu trữ, bạn thử bấm lại sau nhé!', 'error'); });
+        .then(r => { if (!(r && r.ok)) showToast('Chưa gửi được phản hồi, bạn thử bấm lại sau nhé!', 'error'); });
     }
     function rsvpLatest() {
       const map = {};

@@ -459,10 +459,13 @@ export function initInvitation() {
         return;
       }
 
+      // Phản hồi khách đã gửi về kho lưu trữ được ưu tiên hơn trạng thái lưu trên máy này.
+      const answered = Object.fromEntries(rsvpLatest().map(r => [normalizeCode(r.code), r.status]));
       tbody.innerHTML = filtered.map(g => {
-        const badge = g.rsvp === 'yes'
+        const status = answered[normalizeCode(g.code)] || g.rsvp;
+        const badge = status === 'yes'
           ? '<span class="px-2 py-0.5 rounded-full bg-limepastel text-ink text-[11px] font-semibold">Sẽ đến</span>'
-          : g.rsvp === 'no'
+          : status === 'no'
             ? '<span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[11px] font-semibold">Bận</span>'
             : '<span class="px-2 py-0.5 rounded-full bg-sage/15 text-muted text-[11px]">Chưa rõ</span>';
         return `
@@ -607,7 +610,7 @@ export function initInvitation() {
       if (!stats) return;
       const rows = rsvpLatest();
       const yes = rows.filter(r => r.status === 'yes').length, no = rows.filter(r => r.status === 'no').length;
-      const total = Math.max(ENC_GUESTS.rec.length, guests.length, rows.length);
+      const total = Math.max(guests.length || ENC_GUESTS.rec.length, rows.length);
       const box = (n, label, cls) => `<div class="rounded-xl border p-3 text-center ${cls}"><p class="text-2xl font-bold">${n}</p><p class="text-[11px] font-semibold">${label}</p></div>`;
       stats.innerHTML = box(yes, 'Sẽ đến', 'bg-limepastel/50 border-sage/40 text-olive') + box(no, 'Không đến được', 'bg-white border-sage/30 text-muted') + box(Math.max(total - yes - no, 0), 'Chưa trả lời', 'bg-creamivory/70 border-sage/30 text-ink');
       if (!backendOn()) {
@@ -629,6 +632,7 @@ export function initInvitation() {
         else rsvpRows = rows;
       }
       renderRsvpPanel();
+      renderAdminTable();
     }
     function setKeyErr(t) { const e = document.getElementById('adminKeyErr'); e.textContent = t; e.classList.toggle('hidden', !t); }
     // ---------- Danh sách khách dùng chung ----------
@@ -711,6 +715,11 @@ export function initInvitation() {
         e.preventDefault();
         openInvitationByCode(document.getElementById('codeInput').value);
       });
+      // Khách bấm mở thiệp trước khi trang tải xong: mở ngay khi sẵn sàng.
+      if (document.getElementById('codeForm').dataset.pending) {
+        delete document.getElementById('codeForm').dataset.pending;
+        openInvitationByCode(document.getElementById('codeInput').value);
+      }
       document.getElementById('codeInput').addEventListener('input', () => {
         document.getElementById('codeError').classList.add('hidden');
       });

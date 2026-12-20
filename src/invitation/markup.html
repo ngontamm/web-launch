@@ -79,7 +79,7 @@
             </div>
 
             <!-- Code Form -->
-            <form id="codeForm" class="space-y-3.5 px-1">
+            <form id="codeForm" class="space-y-3.5 px-1" onsubmit="this.dataset.pending='1';return false">
               <div>
                 <label for="codeInput" class="block text-[11px] uppercase tracking-[0.2em] font-semibold text-muted mb-1.5 text-center">
                   Nhập mã mời của bạn
@@ -294,7 +294,7 @@
               <!-- RSVP -->
               <div class="pt-3 border-t border-dashed border-sage/35 no-print">
                 <p class="text-xs font-semibold text-ink mb-2">Xác nhận lịch hẹn 27/12 cùng Nhã:</p>
-                <div class="flex flex-col sm:flex-row gap-2">
+                <div class="flex flex-col sm:flex-row md:flex-col lg:flex-row gap-2">
                   <button id="rsvpYesBtn" type="button"
                     class="btn-olive flex-1 py-2.5 px-3 rounded-lg text-xs sm:text-sm font-semibold flex items-center justify-center gap-1.5 cursor-pointer">
                     <i data-lucide="heart" class="w-3.5 h-3.5"></i>
@@ -334,7 +334,7 @@
 
         <!-- Clean SVG Campus Map matching palette (#91AD6C, #E1F492, #F8F9D7, #F9E280, #3E4B2F) -->
         <div class="rounded-xl bg-[#FAF8EF] border border-sage/35 p-2 sm:p-4 overflow-x-auto">
-          <svg viewBox="0 0 760 568" class="w-full h-auto min-w-[300px] select-none" role="img" aria-label="Sơ đồ trường 227 Nguyễn Văn Cừ và vị trí đứng của Đặng Tâm Nhã">
+          <svg viewBox="0 0 760 568" class="w-full h-auto select-none" role="img" aria-label="Sơ đồ trường 227 Nguyễn Văn Cừ và vị trí đứng của Đặng Tâm Nhã">
             <defs>
               <style>
                 .map-bldg { fill: #FFFFFF; stroke: #91AD6C; stroke-width: 1.8; }

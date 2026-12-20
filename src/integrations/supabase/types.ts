@@ -36,6 +36,31 @@ export type Database = {
         }
         Relationships: []
       }
+      guests: {
+        Row: {
+          code: string
+          name: string
+          note: string
+          time_slot: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          code: string
+          name?: string
+          note?: string
+          time_slot?: string
+          updated_at?: string
+        }
+        Update: {
+          code?: string
+          name?: string
+          note?: string
+          time_slot?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       rsvp_responses: {
         Row: {
           code: string
@@ -69,7 +94,7 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      replace_guests: { Args: { p_guests: Json }; Returns: number }
     }
     Enums: {
       [_ in never]: never

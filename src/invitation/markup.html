@@ -653,17 +653,19 @@
           <div class="rounded-xl bg-[#FFFEFA] border border-sage/35 shadow-xs p-4 space-y-3">
             <h4 class="font-bold text-sm text-ink flex items-center gap-2">
               <i data-lucide="upload" class="w-4 h-4 text-sagedeep"></i>
-              Nhập nhanh từ file CSV hoặc dán từ Excel
+              Đồng bộ từ file Google Sheet (.xlsx / .csv) hoặc dán từ bảng tính
             </h4>
             <p class="text-xs text-muted leading-relaxed">
               Mỗi dòng theo thứ tự: <code class="px-1.5 py-0.5 rounded-sm bg-limepastel/55 text-ink font-mono">code, tên khách mời, giờ hẹn, lời nhắn</code>
-              (chấp nhận dấu phẩy hoặc Tab khi copy từ Google Sheets / Excel).
+              (chấp nhận dấu phẩy hoặc Tab khi copy từ Google Sheets / Excel). Nếu dòng đầu là tiêu đề cột
+              (<strong>Mã, Tên, Giờ hẹn, Lời nhắn</strong>) thì thứ tự cột không quan trọng.
+              Chọn file là danh sách trên web sẽ giống hệt file cho tất cả mọi người: thêm khách mới, cập nhật khách có thay đổi và xóa khách không còn trong file. Tải lại file sau khi sửa để đồng bộ tiếp.
             </p>
             <div class="flex flex-wrap gap-2">
               <label class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-limepastel/70 hover:bg-limepastel border border-sage/35 text-xs font-semibold text-ink cursor-pointer transition">
                 <i data-lucide="file-spreadsheet" class="w-4 h-4 text-sagedeep"></i>
-                <span>Chọn file .CSV</span>
-                <input id="csvFileInput" type="file" accept=".csv,.txt" class="hidden" />
+                <span>Chọn file Google Sheet (.xlsx / .csv)</span>
+                <input id="csvFileInput" type="file" accept=".csv,.txt,.xlsx" class="hidden" />
               </label>
               <button id="downloadSampleCsvBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-paper hover:bg-creamivory border border-sage/35 text-xs font-semibold text-ink cursor-pointer transition">
                 <i data-lucide="download" class="w-4 h-4 text-sagedeep"></i>

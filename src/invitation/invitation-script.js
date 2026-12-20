@@ -2,7 +2,8 @@
 // Runs in the browser only; loaded with a dynamic import from the route.
 import confetti from 'canvas-confetti';
 import { createIcons, ArrowLeft, CalendarHeart, CalendarPlus, Check, ClockAlert, Code2, Copy, Download, Eye, FileDown, FileSpreadsheet, Heart, MailOpen, MapPin, Pencil, Phone, PhoneCall, Printer, RotateCcw, Save, Search, Settings2, Trash2, Upload, UserPlus, Users, X } from 'lucide';
-import { saveRsvp, listRsvps, changeAdminPassword } from '../lib/rsvp.functions';
+import { saveRsvp, listRsvps, changeAdminPassword, lookupGuest, listGuests, saveGuests } from '../lib/rsvp.functions';
+import { textToRows, rowsToGuests, mergeGuests, syncGuests } from '../lib/guest-import';
 import envelopeAsset from '../assets/envelope.jpg.asset.json';
 import bouquetAsset from '../assets/bouquet.jpg.asset.json';
 
@@ -163,7 +164,16 @@ export function initInvitation() {
       }
 
       let found = guests.find(g => normalizeCode(g.code) === code);
-      if (!found) found = await decryptGuest(code);
+      // Danh sách khách dùng chung (tải lên từ file) được ưu tiên hơn danh sách có sẵn trong thiệp
+      if (!found && code.length <= 20) {
+        try {
+          const r = await lookupGuest({ data: { code } });
+          if (r && r.guest) found = { ...r.guest, rsvp: rsvpMap[r.guest.code] || null };
+          sharedListOn = !!(r && r.hasList);
+        } catch (e) {}
+      }
+      // Khi đã có danh sách tải lên từ file thì chỉ danh sách đó có hiệu lực
+      if (!found && !sharedListOn) found = await decryptGuest(code);
       // Chủ lễ nhập mật khẩu quản trị vào ô mã mời để vào thẳng phần quản trị
       if (!found) {
         const rawKey = String(rawCode || '').trim();
@@ -486,7 +496,7 @@ export function initInvitation() {
           else if (action === 'delete') {
             if (editingCode === code) resetGuestForm();
             guests = guests.filter(g => g.code !== code);
-            saveStorage(STORAGE_KEY_GUESTS, guests); renderAdminTable(); renderDemoCodes();
+            saveGuestsEverywhere(); renderAdminTable(); renderDemoCodes();
             if (currentGuest && currentGuest.code === code) {
               currentGuest = null;
               document.getElementById('cardView').classList.add('hidden');
@@ -551,45 +561,16 @@ export function initInvitation() {
       return out;
     }
 
-    function parseBulkRows(text) {
-      const lines = String(text || '').replace(/^\uFEFF/, '').split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      const parsed = [];
-      for (const line of lines) {
-        const sep = line.includes('\t') ? '\t' : ',';
-        const parts = splitCsvLine(line, sep);
-        if (parts.length < 2) continue;
-        const firstLower = parts[0].toLowerCase();
-        if (firstLower === 'code' || firstLower === 'mã' || firstLower === 'mã code') continue;
-        const code = normalizeCode(parts[0]);
-        if (!code) continue;
-        const legacy = parts.length >= 6;
-        const rawRsvp = ((legacy ? parts[5] : parts[4]) || '').toLowerCase();
-        parsed.push({
-          code,
-          name: parts[1] || code,
-          time: parts[2] || '08:30 – 11:30',
-          note: (legacy ? parts[4] : parts[3]) || '',
-          rsvp: rawRsvp === 'yes' || rawRsvp === 'no' ? rawRsvp : null
-        });
-      }
-      return parsed;
-    }
-
     function applyBulkImport(mode) {
-      const items = parseBulkRows(document.getElementById('bulkImportText').value);
+      const items = rowsToGuests(textToRows(document.getElementById('bulkImportText').value));
       if (items.length === 0) { showToast('Chưa có dòng dữ liệu hợp lệ (cần ít nhất: code, tên)', 'error'); return; }
-      if (mode === 'replace') guests = items;
-      else {
-        for (const item of items) {
-          const idx = guests.findIndex(g => normalizeCode(g.code) === item.code);
-          if (idx >= 0) guests[idx] = { ...guests[idx], ...item, rsvp: guests[idx].rsvp };
-          else guests.push(item);
-        }
-      }
-      saveStorage(STORAGE_KEY_GUESTS, guests); renderAdminTable(); renderDemoCodes();
       document.getElementById('bulkImportText').value = '';
-      showToast(`Đã nhập ${items.length} khách mời thành công!`);
-      setAdminTab('guests');
+      if (mode === 'replace') {
+        guests = items.map(g => ({ ...g, rsvp: rsvpMap[g.code] || null }));
+        renderAdminTable(); renderDemoCodes();
+        saveGuestsEverywhere().then(ok => { if (ok) showToast(`Đã thay danh sách bằng ${items.length} khách mời!`); });
+        setAdminTab('guests');
+      } else importGuestItems(items, 'danh sách đã dán', false);
     }
 
     // ---------- Kho lưu trữ phản hồi tham dự ----------
@@ -648,12 +629,49 @@ export function initInvitation() {
       renderRsvpPanel();
     }
     function setKeyErr(t) { const e = document.getElementById('adminKeyErr'); e.textContent = t; e.classList.toggle('hidden', !t); }
+    // ---------- Danh sách khách dùng chung ----------
+    let cloudGuestsReady = false;
+    let sharedListOn = false;
+    async function loadCloudGuests(key) {
+      try {
+        const r = await listGuests({ data: { key } });
+        if (!(r && r.ok)) return;
+        if (r.guests.length > 0) {
+          guests = r.guests.map(g => ({ ...g, rsvp: rsvpMap[g.code] || null }));
+          saveStorage(STORAGE_KEY_GUESTS, guests);
+        }
+        cloudGuestsReady = true;
+        renderAdminTable(); renderDemoCodes();
+      } catch (e) {}
+    }
+    async function pushGuestsToCloud() {
+      if (!isOwner || !adminKey) return true;
+      if (!cloudGuestsReady) { showToast('Chưa kết nối được danh sách chung, thay đổi mới chỉ lưu trên máy này.', 'error'); return false; }
+      let r = null;
+      try {
+        r = await saveGuests({ data: { key: adminKey, guests: guests.map(g => ({ code: normalizeCode(g.code).slice(0, 20), name: String(g.name || '').slice(0, 120), time: String(g.time || '').slice(0, 60), note: String(g.note || '').slice(0, 600) })).filter(g => g.code) } });
+      } catch (e) {}
+      if (!(r && r.ok)) { showToast('Chưa lưu được danh sách lên web, bạn thử lại nhé!', 'error'); return false; }
+      return true;
+    }
+    function saveGuestsEverywhere() { saveStorage(STORAGE_KEY_GUESTS, guests); return pushGuestsToCloud(); }
+    async function importGuestItems(items, sourceName, exact) {
+      if (items.length === 0) { showToast('Không thấy dòng nào hợp lệ (cần cột mã và tên).', 'error'); return; }
+      const res = exact ? syncGuests(guests, items) : mergeGuests(guests, items);
+      guests = res.guests.map(g => ({ ...g, rsvp: g.rsvp || null }));
+      renderAdminTable(); renderDemoCodes();
+      const ok = await saveGuestsEverywhere();
+      if (ok) showToast(`Đã đồng bộ ${sourceName}: ${res.added} khách mới, ${res.updated} cập nhật, ${res.unchanged} giữ nguyên${exact ? `, ${res.removed} đã xóa` : ''}.`);
+      setAdminTab('guests');
+    }
+
     async function tryUnlock(key, silent) {
       if (!backendOn()) { if (!silent) setKeyErr('Chưa cấu hình kho lưu trữ (BACKEND.endpoint).'); return false; }
       const rows = await backendList(key);
       if (rows === null) { if (!silent) setKeyErr('Khóa không đúng hoặc không kết nối được.'); return false; }
       adminKey = key; try { sessionStorage.setItem('tamnha_admin_key', key); } catch (e) {}
       rsvpRows = rows; isOwner = true;
+      await loadCloudGuests(key);
       document.getElementById('openAdminBtn').style.display = '';
       document.getElementById('adminKeyModal').classList.add('hidden');
       if (!silent) openAdminModal();
@@ -1277,14 +1295,22 @@ export function initInvitation() {
           if (dupIdx >= 0) { guests[dupIdx] = { ...guests[dupIdx], code, name, time, note }; showToast(`Đã ghi đè thông tin cho mã ${code}!`); }
           else { guests.push({ code, name, time, note, rsvp: null }); showToast(`Đã thêm khách mời ${name} (${code})!`); }
         }
-        saveStorage(STORAGE_KEY_GUESTS, guests); resetGuestForm(); renderAdminTable(); renderDemoCodes();
+        saveGuestsEverywhere(); resetGuestForm(); renderAdminTable(); renderDemoCodes();
       });
 
-      document.getElementById('csvFileInput').addEventListener('change', e => {
+      document.getElementById('csvFileInput').addEventListener('change', async e => {
         const file = e.target.files && e.target.files[0]; if (!file) return;
-        const reader = new FileReader();
-        reader.onload = ev => { document.getElementById('bulkImportText').value = ev.target.result || ''; showToast(`Đã đọc file ${file.name}, bấm Gộp hoặc Thay thế để lưu.`); };
-        reader.readAsText(file, 'utf-8'); e.target.value = '';
+        e.target.value = '';
+        try {
+          let rows;
+          if (/\.xlsx$/i.test(file.name)) {
+            const { readSheet } = await import('read-excel-file/universal-single-thread');
+            rows = await readSheet(file);
+          } else rows = textToRows(await file.text());
+          await importGuestItems(rowsToGuests(rows), file.name, true);
+        } catch (err) {
+          showToast('Không đọc được file này. Bạn tải Google Sheet về dạng .xlsx hoặc .csv rồi thử lại nhé!', 'error');
+        }
       });
 
       function bindPhoto(inputId, removeId, key, maxDim, okMsg, resetMsg) {
@@ -1347,7 +1373,7 @@ export function initInvitation() {
         btn.innerHTML = btn.dataset.origHtml || btn.innerHTML;
         btn.classList.remove('ring-2', 'ring-rose-400');
         guests = DEFAULT_GUESTS.map(g => ({ ...g })); eventData = { ...DEFAULT_EVENT };
-        saveStorage(STORAGE_KEY_GUESTS, guests); saveStorage(STORAGE_KEY_EVENT, eventData);
+        saveGuestsEverywhere(); saveStorage(STORAGE_KEY_EVENT, eventData);
         renderAdminTable(); renderDemoCodes(); fillEventForm(); applyImages(); renderContacts();
         if (currentGuest) {
           currentGuest = guests[0] || null;

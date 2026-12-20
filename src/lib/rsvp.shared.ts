@@ -33,3 +33,25 @@ export function adminKeyMatches(given: string, expected: string | undefined): bo
   for (let i = 0; i < b.length; i++) diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
   return diff === 0;
 }
+
+export const guestCodeSchema = z.object({
+  code: z
+    .string()
+    .trim()
+    .toUpperCase()
+    .regex(/^[A-Z0-9]{1,20}$/),
+});
+
+export const guestListSchema = z.object({
+  key: z.string().min(1).max(200),
+  guests: z
+    .array(
+      z.object({
+        code: z.string().regex(/^[A-Z0-9]{1,20}$/),
+        name: z.string().trim().max(120),
+        time: z.string().trim().max(60),
+        note: z.string().trim().max(600),
+      }),
+    )
+    .max(2000),
+});

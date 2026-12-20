@@ -15,6 +15,13 @@
       "when": 1797775488205,
       "tag": "0001_create_admin_settings",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797775699461,
+      "tag": "0002_create_guests",
+      "breakpoints": true
     }
   ]
 }

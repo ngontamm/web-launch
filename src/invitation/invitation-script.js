@@ -671,6 +671,27 @@ export function initInvitation() {
       setAdminTab('guests');
     }
 
+    // Đăng xuất quản trị: máy này trở lại là khách, không còn giữ danh sách hay phản hồi.
+    function logoutAdmin() {
+      adminKey = ''; isOwner = false; rsvpRows = []; cloudGuestsReady = false;
+      try { sessionStorage.removeItem('tamnha_admin_key'); } catch (e) {}
+      guests = [];
+      try { localStorage.removeItem(STORAGE_KEY_GUESTS); } catch (e) {}
+      closeAdminModal();
+      document.getElementById('adminKeyModal').classList.add('hidden');
+      document.getElementById('adminBar').style.display = 'none';
+      document.getElementById('adminGuestTbody').innerHTML = '';
+      document.getElementById('rsvpList').innerHTML = '';
+      document.getElementById('rsvpStats').innerHTML = '';
+      if (countdownTimer) clearInterval(countdownTimer);
+      currentGuest = null;
+      document.getElementById('cardView').classList.add('hidden');
+      document.getElementById('gateView').classList.remove('hidden');
+      document.getElementById('codeInput').value = '';
+      renderDemoCodes();
+      showToast('Đã đăng xuất quản trị.');
+    }
+
     async function tryUnlock(key, silent) {
       if (!backendOn()) { if (!silent) setKeyErr('Chưa cấu hình kho lưu trữ (BACKEND.endpoint).'); return false; }
       const rows = await backendList(key);
@@ -678,7 +699,7 @@ export function initInvitation() {
       adminKey = key; try { sessionStorage.setItem('tamnha_admin_key', key); } catch (e) {}
       rsvpRows = rows; isOwner = true;
       await loadCloudGuests(key);
-      document.getElementById('openAdminBtn').style.display = '';
+      document.getElementById('adminBar').style.display = '';
       document.getElementById('adminKeyModal').classList.add('hidden');
       if (!silent) openAdminModal();
       return true;
@@ -1267,6 +1288,7 @@ export function initInvitation() {
 
 
       document.getElementById('openAdminBtn').addEventListener('click', openAdminModal);
+      document.getElementById('adminLogoutBtn').addEventListener('click', logoutAdmin);
       document.getElementById('closeAdminBtn').addEventListener('click', closeAdminModal);
       document.getElementById('adminModal').addEventListener('click', e => { if (e.target.id === 'adminModal') closeAdminModal(); });
       document.addEventListener('keydown', e => {
@@ -1423,17 +1445,6 @@ export function initInvitation() {
       });
 
       let wantAdmin = false;
-      (async () => {
-        try {
-          const u = await claude.use('user');
-          if (u && await u.isOwner()) {
-            isOwner = true;
-            document.getElementById('openAdminBtn').style.display = '';
-            if (wantAdmin) openAdminModal();
-            if (currentGuest) renderInvitationCard(currentGuest);
-          }
-        } catch (e) {}
-      })();
       const params = new URLSearchParams(window.location.search);
       const hm = (location.hash || '').match(/^#ma-([A-Za-z0-9]+)$/); const urlCode = params.get('code') || (hm ? hm[1] : '');
       if (urlCode) { document.getElementById('codeInput').value = urlCode.toUpperCase(); openInvitationByCode(urlCode); }
